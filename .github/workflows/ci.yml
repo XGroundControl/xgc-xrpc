@@ -1,0 +1,162 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_call:
+    inputs:
+      upload:
+        description: "'false' builds and checks every cell without uploading trusted artifacts (compatibility verification)"
+        type: string
+        default: "true"
+permissions:
+  contents: read
+concurrency:
+  group: xrpc-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+jobs:
+  sdk:
+    name: ${{ matrix.check }} (current)
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [go, rust, node, python, matrix]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test the current SDK toolchain
+        run: .xgc2/scripts/in-image.sh "$(.xgc2/scripts/ci-images.sh focal)" .xgc2/scripts/ci-sdk.sh "${{ matrix.check }}"
+
+  sdk-minimum:
+    name: Go, Rust and Node minimum versions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare one disposable amd64 image for the three SDKs
+        run: |
+          set -eu
+          docker build --network=none --platform=linux/amd64 --iidfile "$RUNNER_TEMP/floor.id" -f .xgc2/scripts/compat.Dockerfile .xgc2/scripts
+          grep -Eq '^sha256:[0-9a-f]{64}$' "$RUNNER_TEMP/floor.id"
+      - name: Exercise all minimum toolchains
+        run: |
+          set -eu
+          image="$(cat "$RUNNER_TEMP/floor.id")"
+          failed=0
+          for sdk in go rust node; do
+            echo "::group::minimum $sdk"
+            .xgc2/scripts/in-image.sh "$image" .xgc2/scripts/ci-sdk.sh "$sdk" || failed=1
+            echo "::endgroup::"
+          done
+          exit "$failed"
+
+  cpp:
+    name: cpp ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: 'g++ amd64', runner: ubuntu-latest, cxx: g++}
+          - {name: 'clang++-10 amd64', runner: ubuntu-latest, cxx: clang++-10}
+          - {name: 'g++ arm64', runner: ubuntu-24.04-arm, cxx: g++}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Every component, gRPC included, with ctest
+        run: .xgc2/scripts/in-image.sh "$(.xgc2/scripts/ci-images.sh focal)" .xgc2/scripts/ci-cpp.sh full "${{ matrix.cxx }}"
+
+  cpp-udp:
+    name: udp component on ${{ matrix.suite }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {suite: focal}
+          - {suite: jammy}
+          - {suite: noble}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: The udp component alone with ctest
+        run: .xgc2/scripts/in-image.sh "$(.xgc2/scripts/ci-images.sh ${{ matrix.suite }})" .xgc2/scripts/ci-cpp.sh udp g++
+
+  bionic-udp:
+    name: udp component on bionic ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: amd64, runner: ubuntu-latest}
+          - {arch: arm64, runner: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: The udp component with the stock g++ 7.5 and CMake 3.10 of the image
+        run: .xgc2/scripts/in-image.sh "$(.xgc2/scripts/ci-images.sh bionic)" .xgc2/scripts/ci-cpp.sh udp g++
+
+  interop:
+    name: go to c++ interoperability
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build the C++ servers and run the Go tests against them
+        run: .xgc2/scripts/in-image.sh "$(.xgc2/scripts/ci-images.sh focal)" .xgc2/scripts/ci-interop.sh
+
+  build-debs:
+    name: packages ${{ matrix.suite }} ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [bionic, focal, jammy, noble]
+        arch: [amd64, arm64]
+        include:
+          - {arch: amd64, runner: ubuntu-latest}
+          - {arch: arm64, runner: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build and install-check the packages
+        run: .xgc2/scripts/in-image.sh "$(.xgc2/scripts/ci-images.sh ${{ matrix.suite }})" bash .xgc2/scripts/build-ci.sh ${{ matrix.suite }}
+      - name: Bind the checked packages to this push or locked release
+        if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.upload == 'true') }}
+        env:
+          XRPC_PREPARE_ACTION: ${{ github.event.inputs.prepare_action }}
+          XRPC_EXPECTED_SOURCE_SHA: ${{ github.event.inputs.expected_source_sha }}
+          XRPC_EXPECTED_VERSION: ${{ github.event.inputs.expected_version }}
+        run: |
+          .xgc2/scripts/in-image.sh "$(.xgc2/scripts/ci-images.sh ${{ matrix.suite }})" \
+            python3 .xgc2/scripts/xgc2_artifact_manifest.py build \
+              --artifacts .ci/artifacts \
+              --install-receipt .ci/artifacts/install-evidence.json \
+              --output .ci/artifacts/build-manifest.json
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.upload == 'true') }}
+        with:
+          name: xgc-xrpc-debs-${{ matrix.suite }}-${{ matrix.arch }}
+          path: .ci/artifacts/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

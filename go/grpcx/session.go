@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/keepalive"

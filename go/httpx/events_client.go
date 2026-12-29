@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go"
 )
 
 // Reconnect backoff of SubscribeEvents: full jitter, uniform in [0, bound],

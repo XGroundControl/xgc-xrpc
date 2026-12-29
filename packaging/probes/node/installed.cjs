@@ -40,7 +40,7 @@ async function main() {
   const expectedSdk = fs.realpathSync(expectedSdkArgument);
 
   phase = "installed-package-resolution";
-  const sdkEntry = fs.realpathSync(require.resolve("@xgc2/xrpc"));
+  const sdkEntry = fs.realpathSync(require.resolve("@xgc/xrpc"));
   assert.equal(sdkEntry, path.join(expectedSdk, "index.cjs"));
   const wsEntry = fs.realpathSync(require.resolve("ws", { paths: [expectedSdk] }));
   assert.equal(wsEntry, path.join(expectedSdk, "node_modules", "ws", "index.js"));
@@ -48,7 +48,7 @@ async function main() {
   const wsPackageFile = path.join(expectedSdk, "node_modules", "ws", "package.json");
   const sdkPackage = JSON.parse(fs.readFileSync(sdkPackageFile, "utf8"));
   const wsPackage = JSON.parse(fs.readFileSync(wsPackageFile, "utf8"));
-  assert.equal(sdkPackage.name, "@xgc2/xrpc");
+  assert.equal(sdkPackage.name, "@xgc/xrpc");
   assert.equal(sdkPackage.version, expectedVersion);
   assert.equal(sdkPackage.license, "Apache-2.0");
   assert.equal(wsPackage.name, "ws");
@@ -71,7 +71,7 @@ async function main() {
   }
 
   phase = "public-exports";
-  const sdk = require("@xgc2/xrpc");
+  const sdk = require("@xgc/xrpc");
   const publicFunctions = [
     "createHTTPHost", "createFetchHost", "createRPCHost", "createBoundHTTPHost", "newInstanceId",
     "BootstrapBinding", "readBootstrapBinding", "loadBootstrapInput",

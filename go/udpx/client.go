@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go"
 )
 
 // DefaultRetransmitInterval is the steady retransmission period once the

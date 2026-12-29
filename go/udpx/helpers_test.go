@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
-	"github.com/XGC-Team/xgc2-xrpc/go/udpx"
+	"github.com/XGroundControl/xgc-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go/udpx"
 )
 
 const keyID = 7

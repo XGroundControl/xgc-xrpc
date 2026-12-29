@@ -1,7 +1,7 @@
 #pragma once
 // Datagram codec and primitives of udp.v1. Internal to the library; the tests
 // include it directly.
-#include "xgc2/xrpc/udp.hpp"
+#include "xgc/xrpc/udp.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <optional>
@@ -9,7 +9,7 @@
 #include <string_view>
 #include <vector>
 
-namespace xgc2::xrpc::udp::detail {
+namespace xgc::xrpc::udp::detail {
 inline constexpr std::size_t header_bytes = 52;
 inline constexpr std::size_t tag_bytes = 32;
 inline constexpr std::uint8_t protocol_version = 1;
@@ -66,4 +66,4 @@ void random_bytes(std::uint8_t *out, std::size_t size);
 void append_json_string(std::string &out, std::string_view text);
 // A method name: 1..128 bytes of valid UTF-8 without spaces or control characters.
 bool valid_method(std::string_view method);
-} // namespace xgc2::xrpc::udp::detail
+} // namespace xgc::xrpc::udp::detail

@@ -7,7 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go"
 )
 
 // Profile adapts a Client to xrpc.Caller, so that an xrpc.Dispatcher composes

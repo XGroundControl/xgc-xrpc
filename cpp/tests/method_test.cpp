@@ -1,10 +1,10 @@
 // MethodRouter and the helpers of method.hpp, with no transport: names, error
 // bodies, the router, reply sharing, capability facts and the describe envelope.
-#include "xgc2/xrpc/method.hpp"
+#include "xgc/xrpc/method.hpp"
 #include <atomic>
 #include <cassert>
 #include <iostream>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 
 namespace {
 template <class Exception = std::invalid_argument, class F> void throws(F f) {

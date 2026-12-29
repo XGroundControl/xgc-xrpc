@@ -1,7 +1,7 @@
-#include "xgc2/xrpc/http.hpp"
+#include "xgc/xrpc/http.hpp"
 #include <iostream>
 #include <thread>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 
 // Cross-language fixture. The first connection ends after "one"; a client
 // must reconnect with that cursor to receive "two". EOF on stdin stops it.

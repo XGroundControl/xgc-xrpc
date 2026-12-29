@@ -1,6 +1,6 @@
-// xgc2-xrpc-udp-interop-server: a udp.v1 peer for cross-language tests.
+// xgc-xrpc-udp-interop-server: a udp.v1 peer for cross-language tests.
 //
-//   xgc2-xrpc-udp-interop-server --bind <address> --port <port> --key-file <path> --key-id <id>
+//   xgc-xrpc-udp-interop-server --bind <address> --port <port> --key-file <path> --key-id <id>
 //
 // Serves only the key `--key-id` of the key file (`<key_id> <base64 key>` lines),
 // on a numeric IPv4 or IPv6 address; port 0 picks an ephemeral port. Once bound
@@ -17,7 +17,7 @@
 //                  error body; any other N is invalid_argument
 //   test.v1/Big    tries to reply with more than 1200 bytes, which the transport
 //                  turns into resource_exhausted
-#include "xgc2/xrpc/udp.hpp"
+#include "xgc/xrpc/udp.hpp"
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
@@ -31,7 +31,7 @@
 #include <thread>
 #include <utility>
 #include <vector>
-using namespace xgc2::xrpc::udp;
+using namespace xgc::xrpc::udp;
 
 namespace {
 // {"<name>": <unsigned integer>} and nothing else, whitespace allowed.
@@ -58,7 +58,7 @@ std::optional<std::uint32_t> integer_field(std::string_view body, std::string_vi
 }
 
 [[noreturn]] void usage(const std::string &problem) {
-  std::cerr << problem << "\nusage: xgc2-xrpc-udp-interop-server --bind <address> --port <port> "
+  std::cerr << problem << "\nusage: xgc-xrpc-udp-interop-server --bind <address> --port <port> "
                           "--key-file <path> --key-id <id>\n";
   std::exit(2);
 }
@@ -155,7 +155,7 @@ int main(int argc, char **argv) {
     for (auto &sleeper : sleepers) sleeper.join();
     return 0;
   } catch (const std::exception &error) {
-    std::cerr << "xgc2-xrpc-udp-interop-server: " << error.what() << '\n';
+    std::cerr << "xgc-xrpc-udp-interop-server: " << error.what() << '\n';
     return 1;
   }
 }

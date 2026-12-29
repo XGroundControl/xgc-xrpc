@@ -1,4 +1,4 @@
-#include "xgc2/xrpc/http.hpp"
+#include "xgc/xrpc/http.hpp"
 #include <cassert>
 #include <chrono>
 #include <condition_variable>
@@ -12,7 +12,7 @@
 #include <sys/un.h>
 #include <thread>
 #include <unistd.h>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 using namespace std::chrono;
 namespace {
 std::atomic<bool> reject_allocations{false};

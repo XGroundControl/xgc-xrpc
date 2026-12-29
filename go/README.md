@@ -4,7 +4,7 @@ Go 1.24+, native `net/http`, native `grpc-go`, native TLS and plain UDP;
 production builds use `CGO_ENABLED=0`. There are no domain, database, workflow,
 discovery, or provider-activation dependencies.
 
-The Go import path is `github.com/XGC-Team/xgc2-xrpc/go`. Pin the public
+The Go import path is `github.com/XGroundControl/xgc-xrpc/go`. Pin the public
 `github.com/XGroundControl/xgc-xrpc/go` snapshot by commit in a top-level
 `replace` directive and retain its checksums in `go.sum`. Dependencies use
 the same import path so that RPC types are interchangeable.
@@ -113,12 +113,12 @@ several entities lists it as `{"capabilities":[{"name":"<service>","entities":["
 capability C" to a service generically. `ParseDescribe` decodes the envelope strictly.
 
 `conformance/method_interop_test.go` runs `CallMethod` over http.v1 (Unix) and udp.v1
-against the C++ `xgc2-xrpc-method-interop-server` (one `MethodRouter` on both transports)
-when `XGC2_XRPC_METHOD_INTEROP_SERVER` names the binary, and skips otherwise:
+against the C++ `xgc-xrpc-method-interop-server` (one `MethodRouter` on both transports)
+when `XGC_XRPC_METHOD_INTEROP_SERVER` names the binary, and skips otherwise:
 
 ```
-cmake -S .. -B /tmp/xrpc-cpp && cmake --build /tmp/xrpc-cpp --target xgc2-xrpc-method-interop-server
-XGC2_XRPC_METHOD_INTEROP_SERVER=/tmp/xrpc-cpp/cpp/xgc2-xrpc-method-interop-server go test ./conformance -run MethodInterop -v
+cmake -S .. -B /tmp/xrpc-cpp && cmake --build /tmp/xrpc-cpp --target xgc-xrpc-method-interop-server
+XGC_XRPC_METHOD_INTEROP_SERVER=/tmp/xrpc-cpp/cpp/xgc-xrpc-method-interop-server go test ./conformance -run MethodInterop -v
 ```
 
 ## http.v1 and grpc.v1 hosts and calls
@@ -368,7 +368,7 @@ reordering (`Reorder`/`ReorderDelay`), delay and jitter per direction,
 `BlackholeRequests/BlackholeReplies`, scripted `DropRequests/DropReplies(n)`
 and counters; the random choices depend only on the seed and the order of
 datagrams. `udpx/interop_test.go` drives a separate server process through the
-proxy when `XGC2_XRPC_UDP_INTEROP_SERVER` names its binary (the C++ test
+proxy when `XGC_XRPC_UDP_INTEROP_SERVER` names its binary (the C++ test
 server in CI); without it the test skips. The command line and methods are
 documented in the test and implemented by the Go reference
 `udpx/udptest/cmd/udpx-interop-server`:
@@ -376,12 +376,12 @@ documented in the test and implemented by the Go reference
 ```
 # the Go reference server
 go build -o /tmp/udpx-interop ./udpx/udptest/cmd/udpx-interop-server
-XGC2_XRPC_UDP_INTEROP_SERVER=/tmp/udpx-interop go test ./udpx -run Interop -v
+XGC_XRPC_UDP_INTEROP_SERVER=/tmp/udpx-interop go test ./udpx -run Interop -v
 
 # the C++ server (from the repository root)
-cmake -S . -B /tmp/xrpc-cpp -DXGC2_XRPC_COMPONENTS=udp
-cmake --build /tmp/xrpc-cpp --target xgc2-xrpc-udp-interop-server
-XGC2_XRPC_UDP_INTEROP_SERVER=/tmp/xrpc-cpp/cpp/xgc2-xrpc-udp-interop-server go test ./udpx -run Interop -v
+cmake -S . -B /tmp/xrpc-cpp -DXGC_XRPC_COMPONENTS=udp
+cmake --build /tmp/xrpc-cpp --target xgc-xrpc-udp-interop-server
+XGC_XRPC_UDP_INTEROP_SERVER=/tmp/xrpc-cpp/cpp/xgc-xrpc-udp-interop-server go test ./udpx -run Interop -v
 ```
 
 ## Ownership and status
@@ -488,7 +488,7 @@ compatibility shims.
 
 | Removed | Use instead |
 |---|---|
-| `ResolvePolicy`, `PolicyOptions`, `Policy`, `EffectivePolicy`, `DerivePolicy`, `DefaultPolicyInteger`, `CheckDiagnosticPolicy`, `*.WithPolicy`, the `XGC2_XRPC_*` variables | plain option structs and the `xrpc.Default*` constants; the owner reads its own configuration |
+| `ResolvePolicy`, `PolicyOptions`, `Policy`, `EffectivePolicy`, `DerivePolicy`, `DefaultPolicyInteger`, `CheckDiagnosticPolicy`, `*.WithPolicy`, the `XGC_XRPC_*` variables | plain option structs and the `xrpc.Default*` constants; the owner reads its own configuration |
 | `NewDiagnostics(policy, opts)`, `Diagnostics.UpdatePolicy`, `DiagnosticStatus.Revision` | `NewDiagnostics(opts)` with `Level`/`Format`, `Diagnostics.SetLevel` |
 | `NewRotatingFileSink`, `FileSinkOptions` | supervisor-owned collection and rotation of stderr |
 | `NewBearerGrant`, `NewTLSIdentityGrant`, `NewTLSTrustGrant`, `NewAuthorizationGrant`, `GrantResolver`, `CredentialGrant`, `ParseBootstrapBinding`, `ReadPrivateBootstrapFile`, `BootstrapInput.ResolveGrant`, `BootstrapBinding.ResolveCredentials`, `BootstrapCredentials.Authorize/Binding/Role`, `Authorization` | `LoadBootstrapInput` |

@@ -1,9 +1,9 @@
 # Native C++ gRPC integration
 
-The optional `XgcXrpc::grpc` target uses Linux, C++17 and native gRPC >= 1.16.
-Build with `-DXGC2_XRPC_COMPONENTS="unix;diagnostics;grpc"` (or add `grpc` to any larger
+The optional `xgc_xrpc::grpc` target uses Linux, C++17 and native gRPC >= 1.16.
+Build with `-DXGC_XRPC_COMPONENTS="unix;diagnostics;grpc"` (or add `grpc` to any larger
 list); installed consumers request
-`find_package(XgcXrpc REQUIRED COMPONENTS grpc)`. HTTP-only consumers retain
+`find_package(xgc_xrpc REQUIRED COMPONENTS grpc)`. HTTP-only consumers retain
 their ordinary Unix/HTTP targets without a gRPC link dependency. Product
 Protobuf methods, generated services/stubs, payload validation and domain
 completion semantics remain with the product. The test proto is not installed.
@@ -37,9 +37,9 @@ grpc::Status MyService::Apply(grpc::ServerContext* context,
   return apply(*request, *reply, call.deadline());
 }
 
-xgc2::xrpc::GrpcAdmission admission(owner_generated_instance_id, limits);
+xgc::xrpc::GrpcAdmission admission(owner_generated_instance_id, limits);
 MyService service(admission);
-xgc2::xrpc::GrpcUnixServer host(unix_options, admission, {&service});
+xgc::xrpc::GrpcUnixServer host(unix_options, admission, {&service});
 ```
 
 A service with generated asynchronous methods passes an empty
@@ -169,7 +169,7 @@ its ServiceRef service/profile fields.
 
 ```cpp
 grpc::ClientContext context;
-xgc2::xrpc::GrpcClientCall call(context, service_ref.instance_id,
+xgc::xrpc::GrpcClientCall call(context, service_ref.instance_id,
     std::chrono::steady_clock::now() + std::chrono::seconds(2), stop_token,
     caller_request_id);
 auto status = call.invoke([&] { return stub->Apply(&context, request, &reply); });
@@ -185,7 +185,7 @@ alive through stream completion. The context must be fresh, with no duplicate
 XRPC metadata supplied by the caller. An omitted request ID is generated with
 the Unix library's random incarnation generator, independently of local
 client counters. The finite caller deadline includes setup/native queue wait.
-`StopToken` (`xgc2/xrpc/stop.hpp`) installs a synchronized callback calling native
+`StopToken` (`xgc/xrpc/stop.hpp`) installs a synchronized callback calling native
 `TryCancel`; destroying the call scope deregisters it and waits for a running callback.
 Destroy the call scope before destroying its context.
 

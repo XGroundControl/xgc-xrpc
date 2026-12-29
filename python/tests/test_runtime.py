@@ -13,7 +13,7 @@ import anyio
 from aiohttp import web
 import aiohttp.web_request as native_request
 
-from xgc2_xrpc import AppRouter, HOST_KEY, Host, Limits, Runtime, UnixLease
+from xgc_xrpc import AppRouter, HOST_KEY, Host, Limits, Runtime, UnixLease
 
 
 class RuntimeTests(unittest.TestCase):
@@ -227,7 +227,7 @@ class RuntimeTests(unittest.TestCase):
     def test_paused_startup_cannot_report_closed_or_orphan_io_owner(self):
         runtime=Runtime()
         entered,release=threading.Event(),threading.Event()
-        from xgc2_xrpc.runtime import _ReadinessLoop
+        from xgc_xrpc.runtime import _ReadinessLoop
         original=_ReadinessLoop
         futures=[]
         def paused_start():
@@ -237,7 +237,7 @@ class RuntimeTests(unittest.TestCase):
         async def work(): await asyncio.sleep(1)
         def submit(): futures.append(runtime.submit(work()))
         caller=threading.Thread(target=submit)
-        with patch("xgc2_xrpc.runtime._ReadinessLoop",paused_start):
+        with patch("xgc_xrpc.runtime._ReadinessLoop",paused_start):
             caller.start()
             self.assertTrue(entered.wait(1))
             try:

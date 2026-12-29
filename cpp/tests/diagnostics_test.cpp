@@ -1,4 +1,4 @@
-#include "xgc2/xrpc/diagnostics.hpp"
+#include "xgc/xrpc/diagnostics.hpp"
 #include <algorithm>
 #include <atomic>
 #include <boost/property_tree/json_parser.hpp>
@@ -13,7 +13,7 @@
 #include <thread>
 #include <type_traits>
 
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 namespace {
 std::atomic<bool> reject_allocations{false};
 std::atomic<std::uint64_t> allocations{0};

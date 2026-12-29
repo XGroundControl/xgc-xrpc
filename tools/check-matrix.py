@@ -55,9 +55,9 @@ def cmake_tests(root):
     names = set(re.findall(r"add_test\(\s*NAME\s+(\w+)", text))
     for match in re.finditer(r"foreach\(\s*(\w+)\s+([^)]*)\)(.*?)endforeach\(\)", text, re.S):
         variable, values, body = match.group(1), match.group(2).split(), match.group(3)
-        for call in re.finditer(r"xgc2_xrpc_test\(\s*\$\{" + variable + r"\}", body):
+        for call in re.finditer(r"xgc_xrpc_test\(\s*\$\{" + variable + r"\}", body):
             names.update("xrpc_cpp_" + value for value in values)
-    for call in re.finditer(r"xgc2_xrpc_test\(\s*([A-Za-z]\w*)\s", text):
+    for call in re.finditer(r"xgc_xrpc_test\(\s*([A-Za-z]\w*)\s", text):
         names.add("xrpc_cpp_" + call.group(1))
     return names
 

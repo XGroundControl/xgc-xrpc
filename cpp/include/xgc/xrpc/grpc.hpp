@@ -11,7 +11,7 @@
 #include <vector>
 #include <grpcpp/grpcpp.h>
 
-namespace xgc2::xrpc {
+namespace xgc::xrpc {
 class Diagnostics;
 using GrpcClock = std::chrono::steady_clock;
 // Hard bounds for a gRPC host and its channels. The defaults suit a small
@@ -243,4 +243,4 @@ private:
   class Impl;
   std::unique_ptr<Impl> impl_;
 };
-} // namespace xgc2::xrpc
+} // namespace xgc::xrpc

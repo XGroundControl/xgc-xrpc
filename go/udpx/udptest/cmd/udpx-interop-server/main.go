@@ -32,7 +32,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go/udpx"
+	"github.com/XGroundControl/xgc-xrpc/go/udpx"
 )
 
 func main() {

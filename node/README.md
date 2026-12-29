@@ -1,10 +1,10 @@
 # Node service edges and HTTP clients
 
-`@xgc2/xrpc` supplies Node services with bounded HTTP/JSON (`http.v1`) hosts and
+`@xgc/xrpc` supplies Node services with bounded HTTP/JSON (`http.v1`) hosts and
 clients. It uses Node's maintained HTTP/HTTPS parser, Agent and streams and a
 pinned `ws`; it has no gRPC. The package is CommonJS, Node 20 or newer, license
 Apache-2.0. Browsers and Node programs that only call services use the ESM
-[`@xgc2/xrpc-client`](../ts/README.md) instead.
+[`@xgc/xrpc-client`](../ts/README.md) instead.
 
 | Entry point | Purpose |
 |---|---|
@@ -46,7 +46,7 @@ guarantee. No zero-copy or hard RSS guarantee is made.
 ## Unix-socket host
 
 ```js
-const { createRPCHost, newInstanceId } = require("@xgc2/xrpc");
+const { createRPCHost, newInstanceId } = require("@xgc/xrpc");
 const host = createRPCHost(handler, {
   instanceId: newInstanceId(),
   unixPath: "/run/user/1000/example/control.sock",
@@ -76,7 +76,7 @@ close removes the path. `server.listen()` on a Unix path is rejected. Linux only
 ## Client
 
 ```js
-const { HTTPClient } = require("@xgc2/xrpc");
+const { HTTPClient } = require("@xgc/xrpc");
 const client = new HTTPClient({ localTarget: "station", diagnostics });
 const ref = {
   target_id: "station", service: "product-storage", api_version: "v1",
@@ -119,7 +119,7 @@ fast when all slots are active and idle references expire on one owner timer.
 ## Diagnostics
 
 ```js
-const { Diagnostics } = require("@xgc2/xrpc");
+const { Diagnostics } = require("@xgc/xrpc");
 const diagnostics = new Diagnostics({
   sink: { kind: "supervisor_stderr", rotationOwner: "supervisor" },
   level: "info", format: "json",   // the defaults

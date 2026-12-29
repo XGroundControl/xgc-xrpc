@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go"
 )
 
 func httpRef(kind, address string) xrpc.ServiceRef {

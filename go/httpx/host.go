@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
-	"github.com/XGC-Team/xgc2-xrpc/go/internal/netlimit"
-	unixlease "github.com/XGC-Team/xgc2-xrpc/go/unix"
+	"github.com/XGroundControl/xgc-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go/internal/netlimit"
+	unixlease "github.com/XGroundControl/xgc-xrpc/go/unix"
 )
 
 // HostOptions are plain limits. A zero field selects the default named in its

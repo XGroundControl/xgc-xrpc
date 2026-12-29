@@ -31,8 +31,8 @@
 #include <thread>
 #include <utility>
 #include <vector>
-using namespace xgc2::xrpc::udp;
-using namespace xgc2::xrpc::udp::detail;
+using namespace xgc::xrpc::udp;
+using namespace xgc::xrpc::udp::detail;
 using namespace std::chrono;
 
 namespace {

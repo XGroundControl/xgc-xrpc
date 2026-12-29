@@ -105,12 +105,12 @@ def validate_deb_paths(file):
                     raise ValueError("unsafe/duplicate Debian member: " + member.name)
                 seen.add(name)
                 if member.issym():
-                    if name == "usr/lib/xgc2/xrpc/python/bin/python3" and member.linkname == "/usr/bin/python3":
+                    if name == "usr/lib/xgc/xrpc/python/bin/python3" and member.linkname == "/usr/bin/python3":
                         continue
                     # Only flat, relative linker/SONAME links are permitted. Directory links are never copied.
-                    if not re.fullmatch(r"usr/lib/[^/]+/libxgc2_xrpc_[a-z_]+\.so(?:\.[0-9]+)?", name):
+                    if not re.fullmatch(r"usr/lib/[^/]+/libxgc_xrpc_[a-z_]+\.so(?:\.[0-9]+)?", name):
                         raise ValueError("unsupported Debian symlink: " + name)
-                    if not re.fullmatch(r"libxgc2_xrpc_[a-z_]+\.so\.(?:[0-9]+|[0-9]+\.[0-9]+\.[0-9]+)", member.linkname):
+                    if not re.fullmatch(r"libxgc_xrpc_[a-z_]+\.so\.(?:[0-9]+|[0-9]+\.[0-9]+\.[0-9]+)", member.linkname):
                         raise ValueError("unsafe Debian link target: " + member.linkname)
                 elif not (member.isfile() or member.isdir()):
                     raise ValueError("unsupported Debian member type: " + name)
@@ -133,7 +133,7 @@ def cmake_project(source, build, flags, jobs=2):
 
 
 def component_of(library):
-    return re.fullmatch(r"libxgc2_xrpc_([a-z_]+)\.so\..*", library.name).group(1)
+    return re.fullmatch(r"libxgc_xrpc_([a-z_]+)\.so\..*", library.name).group(1)
 
 
 def check_cpp(args, directory, evidence, work, checks, sdk_version):
@@ -175,7 +175,7 @@ def check_cpp(args, directory, evidence, work, checks, sdk_version):
         package_root = work / "individual" / package
         package_root.mkdir(parents=True)
         run(["dpkg-deb", "-x", file, package_root])
-        extra = ("Boost Software License", "Niels Lohmann") if package == "libxgc-xrpc2" else ()
+        extra = ("Boost Software License", "Niels Lohmann") if package == "libxgc-xrpc3" else ()
         verify_copyright(package_root / "usr/share/doc" / package / "copyright", extra)
         for path in sorted(package_root.rglob("*")):
             if not (path.is_file() or path.is_symlink()):
@@ -271,7 +271,7 @@ with tempfile.TemporaryDirectory() as directory:
 
 
 def verify_python_tree(root):
-    private = root / "usr/lib/xgc2/xrpc/python"
+    private = root / "usr/lib/xgc/xrpc/python"
     notice = root / "usr/share/doc/python3-xgc-xrpc/copyright"
     verify_copyright(notice, ("aiohttp", "httpx", "yarl"))
     for path in root.rglob("*"):
@@ -292,16 +292,16 @@ def check_python_deb(args, file, item, work, checks, sdk_version):
     run(["dpkg-deb", "-x", file, root])
     verify_python_tree(root)
     version = run([args.python, "-c", "import sys; print('%d.%d' % sys.version_info[:2])"], capture=True)
-    private = root / "usr/lib/xgc2/xrpc/python"
+    private = root / "usr/lib/xgc/xrpc/python"
     site = private / "lib" / ("python" + version) / "site-packages"
     probe = '''import importlib.metadata as m, os, pathlib, sys, tempfile
 site = pathlib.Path(sys.argv[1]).resolve()
 assert os.path.realpath(sys.executable) == os.path.realpath('/usr/bin/python3')
-import xgc2_xrpc, aiohttp, httpx, httpcore
-from xgc2_xrpc import Endpoint, Fault, Host, Limits, Runtime, ServiceRef, Client
-for module in (xgc2_xrpc, aiohttp, httpx, httpcore):
+import xgc_xrpc, aiohttp, httpx, httpcore
+from xgc_xrpc import Endpoint, Fault, Host, Limits, Runtime, ServiceRef, Client
+for module in (xgc_xrpc, aiohttp, httpx, httpcore):
     pathlib.Path(module.__file__).resolve().relative_to(site)
-assert m.version('xgc2-xrpc') == sys.argv[2]
+assert m.version('xgc-xrpc') == sys.argv[2]
 assert m.version('aiohttp') == '3.10.11' and m.version('httpx') == '0.28.1' and m.version('httpcore') == '1.0.9'
 identity = {}
 ''' + PYTHON_ROUND_TRIP
@@ -324,9 +324,9 @@ def check_python(args, file, work, checks, sdk_version):
          str(file)], env={"PYTHONPATH": "", "PYTHONNOUSERSITE": "1"})
     run([interpreter, "-m", "pip", "check"], env={"PYTHONPATH": ""})
     probe = """import json, os, pathlib, sys, tempfile, importlib.metadata as m
-import xgc2_xrpc, aiohttp
-from xgc2_xrpc import Client, Host, Limits, Runtime, DISPOSITIONS, new_instance_id
-pathlib.Path(xgc2_xrpc.__file__).relative_to(pathlib.Path(sys.prefix))
+import xgc_xrpc, aiohttp
+from xgc_xrpc import Client, Host, Limits, Runtime, DISPOSITIONS, new_instance_id
+pathlib.Path(xgc_xrpc.__file__).relative_to(pathlib.Path(sys.prefix))
 assert aiohttp.__version__ == '3.10.11'
 assert m.version('httpx') == '0.28.1' and m.version('httpcore') == '1.0.9'
 assert callable(aiohttp.web.Application)
@@ -335,8 +335,8 @@ assert Limits().call_timeout == 30.0 and Limits().body_bytes == 1048576
 identity = {'instance_id': new_instance_id()}
 """ + PYTHON_ROUND_TRIP + """
 for name in ('grpc.py', 'policy.py', '_runtime_policy.json'):
-    assert not (pathlib.Path(xgc2_xrpc.__file__).parent / name).exists(), name
-versions = {'python': sys.version.split()[0], 'sdk': m.version('xgc2-xrpc'), 'aiohttp': aiohttp.__version__}
+    assert not (pathlib.Path(xgc_xrpc.__file__).parent / name).exists(), name
+versions = {'python': sys.version.split()[0], 'sdk': m.version('xgc-xrpc'), 'aiohttp': aiohttp.__version__}
 print(json.dumps(versions))
 """
     # -I ignores PYTHONPATH and cwd, proving import from the installed wheel.
@@ -345,10 +345,10 @@ print(json.dumps(versions))
         raise ValueError("installed Python SDK version mismatch")
     checks.append({"language": "python", "versions": result})
     if args.negative_controls:
-        module = next(env.glob("lib/python*/site-packages/xgc2_xrpc/http.py"))
+        module = next(env.glob("lib/python*/site-packages/xgc_xrpc/http.py"))
         module.rename(module.with_suffix(".hidden"))
         try:
-            expected_failure([interpreter, "-I", "-c", "import xgc2_xrpc"], cwd=work)
+            expected_failure([interpreter, "-I", "-c", "import xgc_xrpc"], cwd=work)
         finally:
             module.with_suffix(".hidden").rename(module)
         checks.append({"negative": "missing packaged Python module", "result": "rejected"})
@@ -362,10 +362,10 @@ import (
 	"fmt"
 	"time"
 
-	x "github.com/XGC-Team/xgc2-xrpc/go"
-	_ "github.com/XGC-Team/xgc2-xrpc/go/grpcx"
-	_ "github.com/XGC-Team/xgc2-xrpc/go/httpx"
-	"github.com/XGC-Team/xgc2-xrpc/go/udpx"
+	x "github.com/XGroundControl/xgc-xrpc/go"
+	_ "github.com/XGroundControl/xgc-xrpc/go/grpcx"
+	_ "github.com/XGroundControl/xgc-xrpc/go/httpx"
+	"github.com/XGroundControl/xgc-xrpc/go/udpx"
 )
 
 // A real udp.v1 call through the installed module: a server, a client and the
@@ -406,11 +406,11 @@ def check_go(file, work, checks, sdk_version):
     target = work / "go-install"
     target.mkdir()
     extract_tar(file, target)
-    if not re.search(r"^module github.com/XGC-Team/xgc2-xrpc/go$", (target / "go/go.mod").read_text(), re.M):
+    if not re.search(r"^module github.com/XGroundControl/xgc-xrpc/go$", (target / "go/go.mod").read_text(), re.M):
         raise ValueError("installed Go module identity mismatch")
     consumer = work / "go-consumer"
     consumer.mkdir()
-    (consumer / "go.mod").write_text("module installed.consumer\n\ngo 1.24.0\n\nrequire github.com/XGC-Team/xgc2-xrpc/go v0.0.0\nreplace github.com/XGC-Team/xgc2-xrpc/go => " + str(target / "go") + "\n")
+    (consumer / "go.mod").write_text("module installed.consumer\n\ngo 1.24.0\n\nrequire github.com/XGroundControl/xgc-xrpc/go v0.0.0\nreplace github.com/XGroundControl/xgc-xrpc/go => " + str(target / "go") + "\n")
     (consumer / "main.go").write_text(GO_CONSUMER)
     env = {"GOPROXY": "off", "GOTOOLCHAIN": "local", "GOSUMDB": "off"}
     run(["go", "mod", "tidy"], cwd=consumer, env=env)
@@ -422,16 +422,16 @@ def check_rust(file, work, checks, sdk_version):
     target = work / "rust-install"
     target.mkdir()
     extract_tar(file, target)
-    crates = list(target.glob("xgc2-xrpc-*"))
+    crates = list(target.glob("xgc-xrpc-*"))
     if len(crates) != 1:
         raise ValueError("invalid Rust crate layout")
     manifest = (crates[0] / "Cargo.toml").read_text()
-    if crates[0].name != "xgc2-xrpc-" + sdk_version or not re.search(r'^name\s*=\s*"xgc2-xrpc"$', manifest, re.M) or not re.search(r'^version\s*=\s*"' + re.escape(sdk_version) + '"$', manifest, re.M):
+    if crates[0].name != "xgc-xrpc-" + sdk_version or not re.search(r'^name\s*=\s*"xgc-xrpc"$', manifest, re.M) or not re.search(r'^version\s*=\s*"' + re.escape(sdk_version) + '"$', manifest, re.M):
         raise ValueError("installed Rust package identity mismatch")
     consumer = work / "rust-consumer"
     (consumer / "src").mkdir(parents=True)
-    (consumer / "Cargo.toml").write_text('[package]\nname="installed-xrpc-consumer"\nversion="0.0.0"\nedition="2021"\n[dependencies]\nxgc2-xrpc={path=' + json.dumps(str(crates[0])) + '}\n')
-    (consumer / "src/main.rs").write_text('fn main() { let limits: xgc2_xrpc::Limits = Default::default(); assert!(!xgc2_xrpc::new_instance_id().unwrap().is_empty()); drop(limits); println!("installed rust http.v1 host and client"); }\n')
+    (consumer / "Cargo.toml").write_text('[package]\nname="installed-xrpc-consumer"\nversion="0.0.0"\nedition="2021"\n[dependencies]\nxgc-xrpc={path=' + json.dumps(str(crates[0])) + '}\n')
+    (consumer / "src/main.rs").write_text('fn main() { let limits: xgc_xrpc::Limits = Default::default(); assert!(!xgc_xrpc::new_instance_id().unwrap().is_empty()); drop(limits); println!("installed rust http.v1 host and client"); }\n')
     run(["cargo", "run", "--offline", "--manifest-path", consumer / "Cargo.toml", "--target-dir", work / "rust-target", "-j", "2"])
     checks.append({"language": "rust", "install": "standalone crate; offline http.v1 consumer"})
 
@@ -441,28 +441,28 @@ def check_node(file, work, checks, sdk_version):
     consumer.mkdir()
     ws_tar, _ = locked_ws_archive(ROOT / "node/package-lock.json", consumer)
     write_json(consumer / "package.json", {"private": True, "dependencies": {
-        "@xgc2/xrpc": "file:" + str(file.resolve()), "ws": "file:" + str(ws_tar.resolve())}})
+        "@xgc/xrpc": "file:" + str(file.resolve()), "ws": "file:" + str(ws_tar.resolve())}})
     run(["npm", "install", "--offline", "--ignore-scripts", "--omit=dev", "--omit=optional", "--no-audit", "--no-fund"], cwd=consumer)
-    if (regular_hashes(consumer / "node_modules/@xgc2/xrpc") != npm_payload(file) or
+    if (regular_hashes(consumer / "node_modules/@xgc/xrpc") != npm_payload(file) or
             regular_hashes(consumer / "node_modules/ws") != npm_payload(ws_tar)):
         raise ValueError("installed Node consumer differs from pinned archives")
-    manifest = json.loads((consumer / "node_modules/@xgc2/xrpc/package.json").read_text())
-    if (manifest["name"], manifest["version"]) != ("@xgc2/xrpc", sdk_version):
+    manifest = json.loads((consumer / "node_modules/@xgc/xrpc/package.json").read_text())
+    if (manifest["name"], manifest["version"]) != ("@xgc/xrpc", sdk_version):
         raise ValueError("installed Node package identity mismatch")
-    run(["node", "-e", "const x=require('@xgc2/xrpc'); if(!x || require('ws/package.json').version!=='" + WS_VERSION + "') process.exit(1); console.log('installed Node SDK, ws " + WS_VERSION + "');"], cwd=consumer)
+    run(["node", "-e", "const x=require('@xgc/xrpc'); if(!x || require('ws/package.json').version!=='" + WS_VERSION + "') process.exit(1); console.log('installed Node SDK, ws " + WS_VERSION + "');"], cwd=consumer)
     checks.append({"language": "node", "format": "npm", "install": "standalone npm tarball with offline ws dependency"})
 
 
 def check_ts(args, file, work, checks, sdk_version):
     consumer = work / "ts-consumer"
     consumer.mkdir()
-    write_json(consumer / "package.json", {"private": True, "dependencies": {"@xgc2/xrpc-client": "file:" + str(file.resolve())}})
+    write_json(consumer / "package.json", {"private": True, "dependencies": {"@xgc/xrpc-client": "file:" + str(file.resolve())}})
     run(["npm", "install", "--offline", "--ignore-scripts", "--omit=dev", "--omit=optional", "--no-audit", "--no-fund"], cwd=consumer)
-    installed = consumer / "node_modules/@xgc2/xrpc-client"
+    installed = consumer / "node_modules/@xgc/xrpc-client"
     if regular_hashes(installed) != npm_payload(file):
         raise ValueError("installed TypeScript client differs from the pinned archive")
     manifest = json.loads((installed / "package.json").read_text())
-    if (manifest["name"], manifest["version"], manifest.get("dependencies", {})) != ("@xgc2/xrpc-client", sdk_version, {}):
+    if (manifest["name"], manifest["version"], manifest.get("dependencies", {})) != ("@xgc/xrpc-client", sdk_version, {}):
         raise ValueError("installed TypeScript client identity mismatch")
     probe = consumer / "installed-probe.mjs"
     shutil.copyfile(ROOT / "packaging/probes/ts/installed.mjs", probe)
@@ -491,12 +491,12 @@ def check_node_sdk(args, sdk, file, evidence, item, work, checks, sdk_version):
     run([args.node, "--no-global-search-paths", "-e", "if(+process.versions.node.split('.')[0]<20)process.exit(1)"], env=env)
     sdk_path = prefix / sdk.install_path
     if sdk.language == "node":
-        consumer = prefix / "usr/lib/xgc2/lichtblick-web"
+        consumer = prefix / "usr/lib/xgc/host-probe"
         consumer.mkdir()
         probe = consumer / "xrpc-install-probe.cjs"
         shutil.copyfile(ROOT / "packaging/probes/node/installed.cjs", probe)
     else:
-        consumer = prefix / "usr/lib/xgc2/xrpc-client-probe"
+        consumer = prefix / "usr/lib/xgc/xrpc-client-probe"
         consumer.mkdir()
         probe = consumer / "xrpc-install-probe.mjs"
         shutil.copyfile(ROOT / "packaging/probes/ts/installed.mjs", probe)

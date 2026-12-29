@@ -10,7 +10,7 @@ import unittest
 import aiohttp
 from aiohttp import web
 
-from xgc2_xrpc import AppRouter, Fault, Host, Limits, RawStreamResponse, Runtime, iter_body
+from xgc_xrpc import AppRouter, Fault, Host, Limits, RawStreamResponse, Runtime, iter_body
 
 
 class AppTests(unittest.TestCase):

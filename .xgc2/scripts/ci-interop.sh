@@ -10,13 +10,13 @@ rm -rf "$build"
 mkdir -p "$build"
 cd "$build"
 read -r -a extra <<< "${XRPC_CMAKE_ARGS:-}"
-cmake "$root" -DCMAKE_BUILD_TYPE=Release "-DXGC2_XRPC_COMPONENTS=unix;diagnostics;bootstrap;http;json_http;udp" "${extra[@]}"
-for target in xgc2-xrpc-udp-interop-server xgc2-xrpc-method-interop-server xgc2-xrpc-events-interop-server; do
+cmake "$root" -DCMAKE_BUILD_TYPE=Release "-DXGC_XRPC_COMPONENTS=unix;diagnostics;bootstrap;http;json_http;udp" "${extra[@]}"
+for target in xgc-xrpc-udp-interop-server xgc-xrpc-method-interop-server xgc-xrpc-events-interop-server; do
   cmake --build . --target "$target" -- "-j${XRPC_JOBS:-2}"
 done
-export XGC2_XRPC_UDP_INTEROP_SERVER="$build/cpp/xgc2-xrpc-udp-interop-server"
-export XGC2_XRPC_METHOD_INTEROP_SERVER="$build/cpp/xgc2-xrpc-method-interop-server"
-export XGC2_XRPC_EVENTS_INTEROP_SERVER="$build/cpp/xgc2-xrpc-events-interop-server"
+export XGC_XRPC_UDP_INTEROP_SERVER="$build/cpp/xgc-xrpc-udp-interop-server"
+export XGC_XRPC_METHOD_INTEROP_SERVER="$build/cpp/xgc-xrpc-method-interop-server"
+export XGC_XRPC_EVENTS_INTEROP_SERVER="$build/cpp/xgc-xrpc-events-interop-server"
 cd "$root/go"
 export CGO_ENABLED=1
 go test -race -count=1 -timeout 600s ./udpx -run 'TestInterop' -v

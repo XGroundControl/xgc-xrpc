@@ -80,7 +80,7 @@ Each row describes one role, its interface and its tests.
 | C++ | C | yes | Native local gRPC clients | `ctest::xrpc_cpp_grpc` |
 | C++ | S | yes | Native local gRPC servers | `ctest::xrpc_cpp_grpc` |
 | Rust | C, S | n/a | HTTP over Unix only (`lacks:rust/Cargo.toml:tonic`) | none |
-| Python | C, S | n/a | HTTP only (`absent:python/xgc2_xrpc/grpc.py`) | none |
+| Python | C, S | n/a | HTTP only (`absent:python/xgc_xrpc/grpc.py`) | none |
 | Node | C, S | n/a | Outside the SDK interface | none |
 | TS | C, S | n/a | Browser transport uses HTTP | none |
 
@@ -92,7 +92,7 @@ Each row describes one role, its interface and its tests.
 | Go | S | yes | TLS management service via `grpcx.ServeSession` | `go/grpcx::TestSessionTLSConfigurationRules`, `go/grpcx::TestSessionAuthenticatesThroughACallerSuppliedPin`, `go/grpcx::TestSessionMessageSizeLimits` |
 | C++ | C, S | n/a | Outside the SDK interface | none |
 | Rust | C, S | n/a | Outside the SDK interface | none |
-| Python | C, S | n/a | HTTP only (`absent:python/xgc2_xrpc/grpc.py`) | none |
+| Python | C, S | n/a | HTTP only (`absent:python/xgc_xrpc/grpc.py`) | none |
 | Node | C, S | n/a | Outside the SDK interface | none |
 | TS | C, S | n/a | Outside the SDK interface | none |
 
@@ -163,7 +163,7 @@ subtly different.
 
 ```sh
 (cd go && go vet ./... && go test ./... && CGO_ENABLED=1 go test -race ./...)
-(mkdir -p build && cd build && cmake .. && cmake --build . -- -j2 && ctest --output-on-failure)   # add -DXGC2_XRPC_COMPONENTS="...;grpc" for gRPC
+(mkdir -p build && cd build && cmake .. && cmake --build . -- -j2 && ctest --output-on-failure)   # add -DXGC_XRPC_COMPONENTS="...;grpc" for gRPC
 (cd rust && cargo test --locked)
 PYTHONPATH=python python3 -m unittest discover -s python/tests
 (cd node && npm ci && npm test)

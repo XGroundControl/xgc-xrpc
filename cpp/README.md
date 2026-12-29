@@ -6,7 +6,7 @@ product. This package has no ROS, workflow, process-launch or database dependenc
 
 ## Native HTTP event resources
 
-Link `XgcXrpc::http` and register exact, read-only Unix HTTP paths with
+Link `xgc_xrpc::http` and register exact, read-only Unix HTTP paths with
 `HttpServer::set_read_only_resources` before serving. An optional supplied instance
 must match this host. GET and HEAD resource calls may omit RPC call headers. The
 original internal-call constructor continues to require correlation, a deadline and
@@ -27,19 +27,19 @@ backpressure and releases the subscription on cancellation or drain.
 
 ## Components
 
-`XGC2_XRPC_COMPONENTS` selects what CMake builds, installs and exports. A
+`XGC_XRPC_COMPONENTS` selects what CMake builds, installs and exports. A
 component pulls in the ones it links against, and only the third-party packages of
 the selected components are searched for.
 
 | Component | Target | Needs | Compiler |
 | --- | --- | --- | --- |
-| `udp` | `XgcXrpc::udp` | OpenSSL libcrypto only | GNU >= 7.5, clang >= 10 |
-| `unix` | `XgcXrpc::unix` | POSIX | GNU >= 9, clang >= 10 |
-| `diagnostics` | `XgcXrpc::diagnostics` | standard library | GNU >= 9, clang >= 10 |
-| `bootstrap` | `XgcXrpc::bootstrap` | OpenSSL libcrypto, `unix` | GNU >= 9, clang >= 10 |
-| `http` | `XgcXrpc::http` | Boost >= 1.70 (Asio, Beast), `unix`, `diagnostics`, `bootstrap` | GNU >= 9, clang >= 10 |
-| `json_http` | `XgcXrpc::json_http` | nlohmann-json >= 3.7, `http` | GNU >= 9, clang >= 10 |
-| `grpc` | `XgcXrpc::grpc` | gRPC++ >= 1.16, Protobuf, pkg-config, `unix`, `diagnostics` | GNU >= 9, clang >= 10 |
+| `udp` | `xgc_xrpc::udp` | OpenSSL libcrypto only | GNU >= 7.5, clang >= 10 |
+| `unix` | `xgc_xrpc::unix` | POSIX | GNU >= 9, clang >= 10 |
+| `diagnostics` | `xgc_xrpc::diagnostics` | standard library | GNU >= 9, clang >= 10 |
+| `bootstrap` | `xgc_xrpc::bootstrap` | OpenSSL libcrypto, `unix` | GNU >= 9, clang >= 10 |
+| `http` | `xgc_xrpc::http` | Boost >= 1.70 (Asio, Beast), `unix`, `diagnostics`, `bootstrap` | GNU >= 9, clang >= 10 |
+| `json_http` | `xgc_xrpc::json_http` | nlohmann-json >= 3.7, `http` | GNU >= 9, clang >= 10 |
+| `grpc` | `xgc_xrpc::grpc` | gRPC++ >= 1.16, Protobuf, pkg-config, `unix`, `diagnostics` | GNU >= 9, clang >= 10 |
 
 `method.hpp` provides the transport-independent method router and discovery
 description. The UDP component owns it in a combined installation and Debian
@@ -47,33 +47,31 @@ package. An HTTP-only source build installs the same header alongside
 `method_http.hpp`. Each transport installs its own method adapter.
 
 The default is every component except `grpc`, which needs the gRPC development
-packages. `-DXGC2_XRPC_COMPONENTS=udp` builds the udp.v1 library without Boost,
+packages. `-DXGC_XRPC_COMPONENTS=udp` builds the udp.v1 library without Boost,
 nlohmann-json or gRPC being present. The Beast-based components need Boost >= 1.70,
 which Ubuntu 18.04 (Bionic) does not ship, so Bionic gets `udp` only; focal, jammy and
 noble get everything (see `packaging/runtime-abi.json`).
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release                            # default components
-cmake -S . -B build -DXGC2_XRPC_COMPONENTS="http;json_http;grpc;udp"       # an explicit set
-cmake -S . -B build -DXGC2_XRPC_COMPONENTS=udp                             # udp.v1 alone
+cmake -S . -B build -DXGC_XRPC_COMPONENTS="http;json_http;grpc;udp"       # an explicit set
+cmake -S . -B build -DXGC_XRPC_COMPONENTS=udp                             # udp.v1 alone
 cmake --build build --parallel 2
 (cd build && ctest --output-on-failure)
 cmake --install build --prefix /explicit/package/prefix
 ```
 
 CMake 3.10 is enough (Ubuntu 18.04's own): there, build in a directory with
-`mkdir build && cd build && cmake .. -DXGC2_XRPC_COMPONENTS=udp && make -j2 && ctest`.
+`mkdir build && cd build && cmake .. -DXGC_XRPC_COMPONENTS=udp && make -j2 && ctest`.
 
 Every file a component installs carries the component's name as its CMake install
 component (`unix`, `diagnostics`, `bootstrap`, `http`, `json_http`, `grpc`, `udp`;
-the package files are `config`), and each library has its own SONAME generation:
-`SOVERSION` is the ABI generation of that library, not the product version. The
-libraries 0.1.0 shipped are generation 2 since 0.2.0 broke their ABI; `udp`, new in
-0.2.0, is generation 1.
+the package files are `config`). UDP uses ABI generation 2. All other native
+components use generation 3. Rebuild consumers when switching SDKs.
 
 Headers and CMake exports are installed per component, so a reduced installation
 contains only what it was built with. Installed consumers use
-`find_package(XgcXrpc REQUIRED COMPONENTS <names>)` and link `XgcXrpc::<name>`.
+`find_package(xgc_xrpc REQUIRED COMPONENTS <names>)` and link `xgc_xrpc::<name>`.
 Without `COMPONENTS` they get what the installation provides of `unix`,
 `diagnostics`, `bootstrap`, `http` and `udp`; `json_http` and `grpc` are always
 requested by name. A sample installed consumer lives in `packaging/probes/cpp`.
@@ -86,17 +84,17 @@ against the Ubuntu 18.04 sysroot, see [Bionic](#bionic-build-and-run-of-udp).
 
 ## udp.v1
 
-`xgc2/xrpc/udp.hpp` and `libxgc2_xrpc_udp` implement the udp.v1 profile of the XRPC
+`xgc/xrpc/udp.hpp` and `libxgc_xrpc_udp` implement the udp.v1 profile of the XRPC
 design record: one JSON request and one reply per UDP datagram, authenticated with
 HMAC-SHA256, for low-rate control calls to robots on a weak LAN without long-lived
 connections. The library depends only on the C++17 standard library, POSIX sockets
 and OpenSSL libcrypto (`HMAC`, `RAND_bytes`, `CRYPTO_memcmp`); bodies are bytes, so
-there is no JSON library either. Namespace `xgc2::xrpc::udp`; the header lists the
+there is no JSON library either. Namespace `xgc::xrpc::udp`; the header lists the
 datagram layout.
 
 ```cpp
-#include <xgc2/xrpc/udp.hpp>
-using namespace xgc2::xrpc::udp;
+#include <xgc/xrpc/udp.hpp>
+using namespace xgc::xrpc::udp;
 
 // Server: one socket, one I/O thread, handlers that may answer later.
 KeyRing keys = KeyRing::load_file("/etc/xgc2/hold.keys");
@@ -208,13 +206,13 @@ thread: they must not block, and must not call `shutdown` or destroy the server.
 A callable operation is named `<service>/<Method>` (`xgc2.chassis.hold/Engage`: dotted
 identifiers, one identifier, at most 128 bytes) with a JSON request and a JSON reply, and
 every profile carries the same name: the udp.v1 method field verbatim,
-`POST /v1/call/<service>/<Method>` on http.v1. `MethodRouter` (`xgc2/xrpc/method.hpp`,
+`POST /v1/call/<service>/<Method>` on http.v1. `MethodRouter` (`xgc/xrpc/method.hpp`,
 header only, standard library only) holds the handlers; the transports serve them:
 
 ```cpp
-#include <xgc2/xrpc/method_http.hpp>   // needs XgcXrpc::http (and the udp component's method.hpp)
-#include <xgc2/xrpc/method_udp.hpp>    // needs XgcXrpc::udp
-using namespace xgc2::xrpc;
+#include <xgc/xrpc/method_http.hpp>   // needs xgc_xrpc::http (and the udp component's method.hpp)
+#include <xgc/xrpc/method_udp.hpp>    // needs xgc_xrpc::udp
+using namespace xgc::xrpc;
 
 MethodRouter router;
 router.add("xgc2.chassis.hold/Engage", [&](MethodRequest request, MethodReply reply) {
@@ -249,23 +247,23 @@ host lists the capabilities it serves per entity,
 "entity X, capability C" to a service generically. The meaning of the facts belongs to the
 domain.
 
-`xgc2-xrpc-method-interop-server` (`tests/method_interop_server.cpp`, built with the tests
+`xgc-xrpc-method-interop-server` (`tests/method_interop_server.cpp`, built with the tests
 when `http` and `udp` are both built) serves one router on a Unix socket and a udp.v1
 port with one shared instance; the Go conformance test drives it through
 `Dispatcher.CallMethod`.
 
 ### Interop server and tests
 
-`xgc2-xrpc-udp-interop-server` (from `tests/udp_interop_server.cpp`, built when tests are
+`xgc-xrpc-udp-interop-server` (from `tests/udp_interop_server.cpp`, built when tests are
 enabled, which is the default) is the peer of the cross-language tests:
 
 ```sh
-cmake -S . -B build -DXGC2_XRPC_COMPONENTS=udp
-cmake --build build --target xgc2-xrpc-udp-interop-server      # build/cpp/xgc2-xrpc-udp-interop-server
+cmake -S . -B build -DXGC_XRPC_COMPONENTS=udp
+cmake --build build --target xgc-xrpc-udp-interop-server      # build/cpp/xgc-xrpc-udp-interop-server
 ```
 
 ```
-xgc2-xrpc-udp-interop-server --bind <address> --port <port|0> --key-file <path> --key-id <id>
+xgc-xrpc-udp-interop-server --bind <address> --port <port|0> --key-file <path> --key-id <id>
 ```
 
 It serves only the named key, prints `READY <port> <instance-hex>` on stdout once bound,
@@ -297,7 +295,7 @@ On Ubuntu 18.04 use the distribution compiler, OpenSSL headers and CMake.
 ```sh
 mkdir -p build-bionic
 cd build-bionic
-cmake .. -DCMAKE_BUILD_TYPE=Release -DXGC2_XRPC_COMPONENTS=udp
+cmake .. -DCMAKE_BUILD_TYPE=Release -DXGC_XRPC_COMPONENTS=udp
 cmake --build .
 ctest --output-on-failure
 ```
@@ -305,7 +303,7 @@ ctest --output-on-failure
 ## Language level and stop tokens
 
 Everything is C++17. Where C++20 offered `std::stop_token` the SDK has its own
-`xgc2::xrpc::StopSource`, `StopToken` and `StopCallback` (`xgc2/xrpc/stop.hpp`, header
+`xgc::xrpc::StopSource`, `StopToken` and `StopCallback` (`xgc/xrpc/stop.hpp`, header
 only, installed with `unix`): same names and semantics, callbacks run once on the
 requesting thread, deregistration waits for a callback running on another thread, and
 `wait_until(condition, lock, token, deadline, predicate)` is the cancellable wait that
@@ -315,10 +313,10 @@ returns a vector and `BootstrapInput::authorize` takes one.
 
 ## Dispositions
 
-Every client result says what the caller can know. `xgc2::xrpc::Delivery`
+Every client result says what the caller can know. `xgc::xrpc::Delivery`
 (`delivery.hpp`) is `NotSent` (nothing was sent; retrying is safe), `OutcomeUnknown` (bytes
 may have reached the peer and no usable response arrived; never replayed by the SDK) or
-`ResponseReceived`. The udp client has the same three values in `xgc2::xrpc::udp`. For
+`ResponseReceived`. The udp client has the same three values in `xgc::xrpc::udp`. For
 HTTP, `HttpClient::call` returns any received response, whatever its status; an
 `HttpCallError` has `NotSent`, `OutcomeUnknown`, or `ResponseReceived` with
 `resource_exhausted` when a complete header block announces a body above the client's
@@ -345,8 +343,8 @@ independent/shared server mode. Raw `http` remains available for binary payloads
 mixed-content hosts, and for clients (`HttpClient` with a JSON body and header).
 
 ```cpp
-#include <xgc2/xrpc/json_http.hpp>
-using namespace xgc2::xrpc;
+#include <xgc/xrpc/json_http.hpp>
+using namespace xgc::xrpc;
 JsonHttpHandler method([](JsonHttpRequest request, JsonHttpReply reply) {
   reply.complete(Json{{"accepted", request.body.has_value()}});
 }, {limits.request_bytes, 32}, limits.response_bytes);
@@ -366,7 +364,7 @@ shortened by the adapter. These are local Unix transports.
 ## Bootstrap and HTTP ownership
 
 The native application consumes its sole explicit `--bootstrap-input` argument
-with `<xgc2/xrpc/bootstrap.hpp>` and `loadBootstrapInput(path)`. This validates
+with `<xgc/xrpc/bootstrap.hpp>` and `loadBootstrapInput(path)`. This validates
 the shared binding/input schemas, pins private input and credential files,
 and retains an immutable application JSON view for the product's own schema.
 It does not search for a default path or read credential environment variables.
@@ -394,12 +392,12 @@ native transport still applies peer checks and authorization. This addition does
 implement a remote HTTP transport.
 
 ```cpp
-xgc2::xrpc::DiagnosticsOptions logging;
-logging.level = xgc2::xrpc::LogSeverity::Debug;
-xgc2::xrpc::Diagnostics diagnostics(logging);
-xgc2::xrpc::HttpLimits limits;                 // defaults, or set the fields you need
+xgc::xrpc::DiagnosticsOptions logging;
+logging.level = xgc::xrpc::LogSeverity::Debug;
+xgc::xrpc::Diagnostics diagnostics(logging);
+xgc::xrpc::HttpLimits limits;                 // defaults, or set the fields you need
 limits.inflight = 8;
-xgc2::xrpc::HttpServer host(unix_options, bounded_handler, limits,
+xgc::xrpc::HttpServer host(unix_options, bounded_handler, limits,
     {owner_generated_instance_id, {"/v1/describe"}});
 host.set_diagnostics(&diagnostics, "product.service");
 ```
@@ -473,8 +471,8 @@ No consumer remained, so these are gone rather than deprecated: `JsonHttpClient`
 `grpc_client_limits` as public functions (the first two live on as file-local helpers);
 the environment-variable policy layer (`RuntimePolicy`, `RuntimePolicyOptions`,
 `resolve_runtime_policy`, `http_limits(policy)`, `grpc_limits(policy)`, the generated
-registry, `XgcXrpc::policy`); `std::stop_token` in signatures; the `GrpcDelivery` enum
-(use `Delivery`); `XGC2_XRPC_ENABLE_GRPC` (list `grpc` in `XGC2_XRPC_COMPONENTS`);
+registry, `xgc_xrpc::policy`); `std::stop_token` in signatures; the `GrpcDelivery` enum
+(use `Delivery`); `XGC_XRPC_ENABLE_GRPC` (list `grpc` in `XGC_XRPC_COMPONENTS`);
 `Diagnostics::effective_policy()` (use `settings()`); `std::span` parameters.
 
 ## Verification and scope

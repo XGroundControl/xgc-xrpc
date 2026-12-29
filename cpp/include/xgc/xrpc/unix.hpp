@@ -4,7 +4,7 @@
 #include <string>
 #include <sys/types.h>
 
-namespace xgc2 {
+namespace xgc {
 namespace xrpc {
 // Fresh process/service incarnation, independent of configured IDs and PIDs.
 std::string new_instance_id();
@@ -61,4 +61,4 @@ private:
   std::unique_ptr<Impl> impl_;
 };
 } // namespace xrpc
-} // namespace xgc2
+} // namespace xgc

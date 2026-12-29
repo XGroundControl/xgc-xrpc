@@ -1,11 +1,11 @@
-#include "xgc2/xrpc/diagnostics.hpp"
+#include "xgc/xrpc/diagnostics.hpp"
 #include <algorithm>
 #include <charconv>
 #include <cstring>
 #include <limits>
 #include <stdexcept>
 
-namespace xgc2::xrpc {
+namespace xgc::xrpc {
 namespace {
 static_assert(std::atomic<std::uint64_t>::is_always_lock_free &&
               std::atomic<std::size_t>::is_always_lock_free,
@@ -277,4 +277,4 @@ DiagnosticsSettings Diagnostics::settings() const noexcept {
   return {current >> level_bits,
           static_cast<LogSeverity>(current & level_mask), options_.format};
 }
-} // namespace xgc2::xrpc
+} // namespace xgc::xrpc

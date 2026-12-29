@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	xrpc "github.com/XGC-Team/xgc2-xrpc/go"
-	unixlease "github.com/XGC-Team/xgc2-xrpc/go/unix"
+	xrpc "github.com/XGroundControl/xgc-xrpc/go"
+	unixlease "github.com/XGroundControl/xgc-xrpc/go/unix"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/health"
 	healthpb "google.golang.org/grpc/health/grpc_health_v1"

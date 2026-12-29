@@ -10,7 +10,7 @@
   "cpp": {
     "standard": 17,
     "gnu_min": {"udp": 7, "unix": 9, "diagnostics": 9, "bootstrap": 9, "http": 9, "json_http": 9, "grpc": 9},
-    "soname": {"udp": 1, "unix": 2, "diagnostics": 2, "bootstrap": 2, "http": 2, "json_http": 2, "grpc": 2},
+    "soname": {"udp": 2, "unix": 3, "diagnostics": 3, "bootstrap": 3, "http": 3, "json_http": 3, "grpc": 3},
     "grpc_min": "1.16"
   },
   "python": {"minimum": "3.8", "deployment_line": "3.8", "system_python_replacement": false},

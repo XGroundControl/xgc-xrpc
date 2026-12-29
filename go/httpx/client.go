@@ -20,8 +20,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
-	"github.com/XGC-Team/xgc2-xrpc/go/internal/refpool"
+	"github.com/XGroundControl/xgc-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go/internal/refpool"
 )
 
 const TimeoutHeader = "X-Xrpc-Timeout-Ms"

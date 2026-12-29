@@ -53,7 +53,7 @@ def matrix(edit=None):
 def build(root, matrix_text, extra_files=None):
     files = {
         "docs/capability-matrix.md": matrix_text,
-        "cpp/CMakeLists.txt": "xgc2_xrpc_test(foo tests/foo.cpp)\n",
+        "cpp/CMakeLists.txt": "xgc_xrpc_test(foo tests/foo.cpp)\n",
         "go/pkg/a_test.go": "package pkg\nfunc TestA(t *testing.T) {}\n",
         "python/tests/test_x.py": "class Case:\n    def test_m(self):\n        pass\n",
         "rust/tests/t.rs": "#[test]\nfn r_test() {}\n",

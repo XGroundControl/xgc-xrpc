@@ -1,4 +1,4 @@
-#include "xgc2/xrpc/unix.hpp"
+#include "xgc/xrpc/unix.hpp"
 #include <cerrno>
 #include <cstring>
 #include <fcntl.h>
@@ -11,7 +11,7 @@
 #include <sys/un.h>
 #include <unistd.h>
 
-namespace xgc2 {
+namespace xgc {
 namespace xrpc {
 std::string new_instance_id() {
   unsigned char bytes[16];
@@ -367,4 +367,4 @@ const std::string &UnixPathLease::path() const noexcept {
   return impl_->options.path;
 }
 } // namespace xrpc
-} // namespace xgc2
+} // namespace xgc

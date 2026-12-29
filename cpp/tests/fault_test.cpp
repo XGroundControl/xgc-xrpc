@@ -1,4 +1,4 @@
-#include "xgc2/xrpc/http.hpp"
+#include "xgc/xrpc/http.hpp"
 #include <cassert>
 #include <csignal>
 #include <filesystem>
@@ -6,7 +6,7 @@
 #include <sys/wait.h>
 #include <thread>
 #include <unistd.h>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 using namespace std::chrono;
 
 int main() {

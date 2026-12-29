@@ -1,4 +1,4 @@
-# xgc2-xrpc Rust
+# xgc-xrpc Rust
 
 Rust 1.85 or newer. HTTP/JSON (`http.v1`) over private Unix sockets, built on
 Hyper and Tokio: a bounded host, a pooled client, Unix endpoint ownership and a
@@ -20,7 +20,7 @@ Override fields with struct update syntax and pass the same `Limits` to hosts
 and clients:
 
 ```rust,no_run
-use xgc2_xrpc::{
+use xgc_xrpc::{
     handler, new_instance_id, Client, Host, Limits, Runtime, RuntimeOptions,
 };
 
@@ -97,7 +97,7 @@ reaches the handler as `Context::query`. Any other route is refused when it carr
 query, and a query never makes another route a discovery route.
 
 ```rust,no_run
-use xgc2_xrpc::{BlockingClient, CallError, Limits, Runtime, ServiceRef};
+use xgc_xrpc::{BlockingClient, CallError, Limits, Runtime, ServiceRef};
 
 fn health_client(
     runtime: &Runtime, service: &ServiceRef, local_target: &str, mut limits: Limits,
@@ -120,7 +120,7 @@ its executor until it returns, so the SDK cannot guarantee an on-time network
 reply or undo a domain effect that already happened.
 
 Plugins loaded from a shared library consume the SDK C host factory in
-`include/xgc2/xrpc.h`. The process creates `ffi::RuntimeExport` from its existing
+`include/xgc/xrpc.h`. The process creates `ffi::RuntimeExport` from its existing
 handle, the same limits, and an `Arc` that pins the module's code.
 The product's C ABI exposes the returned table through a versioned getter.
 The module uses `ffi::ForeignRuntime::from_api`; it copies the C table and calls
@@ -129,7 +129,7 @@ SDK copy.
 
 ```rust,no_run
 use std::{io, path::Path, sync::Arc};
-use xgc2_xrpc::{
+use xgc_xrpc::{
     ffi::{BindOptions, FfiError, ForeignHost, ForeignRuntime, RuntimeApiV1, RuntimeExport},
     Fault, Limits, Runtime,
 };

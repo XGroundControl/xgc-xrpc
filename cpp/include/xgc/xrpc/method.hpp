@@ -24,7 +24,7 @@
 #include <utility>
 #include <vector>
 
-namespace xgc2::xrpc {
+namespace xgc::xrpc {
 inline constexpr std::size_t max_method_name_bytes = 128; // the udp.v1 limit
 inline constexpr std::string_view method_path_prefix = "/v1/call/";
 
@@ -338,4 +338,4 @@ inline std::string describe_json(std::string_view service, std::string_view api_
   out.push_back('}');
   return out;
 }
-} // namespace xgc2::xrpc
+} // namespace xgc::xrpc

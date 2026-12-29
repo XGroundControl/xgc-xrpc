@@ -9,7 +9,7 @@
 #include <string>
 #include <string_view>
 
-namespace xgc2::xrpc::udp::detail {
+namespace xgc::xrpc::udp::detail {
 std::optional<Address> make_address(const std::string &host, std::uint16_t port) {
   Address address;
   if (host.find(':') == std::string::npos) {
@@ -105,4 +105,4 @@ std::size_t SourceKeyHash::operator()(const SourceKey &key) const {
              std::string_view(reinterpret_cast<const char *>(key.address.data()), key.address.size())) ^
          (static_cast<std::size_t>(key.scope) * 0x9e3779b97f4a7c15ull);
 }
-} // namespace xgc2::xrpc::udp::detail
+} // namespace xgc::xrpc::udp::detail

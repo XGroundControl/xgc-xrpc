@@ -1,5 +1,5 @@
-#include "xgc2/xrpc/grpc.hpp"
-#include "xgc2/xrpc/diagnostics.hpp"
+#include "xgc/xrpc/grpc.hpp"
+#include "xgc/xrpc/diagnostics.hpp"
 #include "grpc_fixture.grpc.pb.h"
 #include "google/protobuf/duration.pb.h"
 #include "google/rpc/error_details.pb.h"
@@ -27,7 +27,7 @@
 #include <thread>
 #include <tuple>
 #include <unistd.h>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 using namespace std::chrono_literals;
 using Packet = xgc2::xrpc::test::Packet;
 using Fixture = xgc2::xrpc::test::Fixture;

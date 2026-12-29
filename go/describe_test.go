@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go"
 )
 
 const worldDescribe = `{"service":"gazebo-world","api_version":"v1","instance_id":"0123456789abcdef0123456789abcdef","ready":true,

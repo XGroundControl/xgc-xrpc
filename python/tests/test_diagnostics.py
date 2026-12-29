@@ -5,7 +5,7 @@ import time
 import unittest
 from unittest.mock import patch
 
-from xgc2_xrpc.diagnostics import Diagnostics
+from xgc_xrpc.diagnostics import Diagnostics
 
 
 class DiagnosticTests(unittest.TestCase):
@@ -133,7 +133,7 @@ class DiagnosticTests(unittest.TestCase):
         output = io.StringIO()
         diagnostics = Diagnostics(stream=output)
         try:
-            with patch("xgc2_xrpc.diagnostics.time.monotonic", side_effect=[10.0, 10.1, 10.2, 11.1]):
+            with patch("xgc_xrpc.diagnostics.time.monotonic", side_effect=[10.0, 10.1, 10.2, 11.1]):
                 diagnostics.emit("connection_rejected", {})
                 diagnostics.emit("connection_rejected", {})
                 diagnostics.emit("connection_rejected", {})

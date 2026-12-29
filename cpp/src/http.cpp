@@ -1,6 +1,6 @@
-#include "xgc2/xrpc/http.hpp"
+#include "xgc/xrpc/http.hpp"
 #include "http_events_internal.hpp"
-#include "xgc2/xrpc/diagnostics.hpp"
+#include "xgc/xrpc/diagnostics.hpp"
 #include <algorithm>
 #include <boost/asio.hpp>
 #include <boost/asio/local/stream_protocol.hpp>
@@ -16,7 +16,7 @@
 #include <sys/eventfd.h>
 #include <unistd.h>
 
-namespace xgc2 {
+namespace xgc {
 namespace xrpc {
 namespace net = boost::asio;
 namespace beast = boost::beast;
@@ -1393,4 +1393,4 @@ HttpResponse HttpClient::call(HttpRequest request, Clock::time_point deadline,
 }
 void HttpClient::close() noexcept { impl_->close(); }
 } // namespace xrpc
-} // namespace xgc2
+} // namespace xgc

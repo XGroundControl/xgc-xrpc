@@ -1,4 +1,4 @@
-#include "xgc2/xrpc/http.hpp"
+#include "xgc/xrpc/http.hpp"
 #include <boost/asio.hpp>
 #include <boost/asio/local/stream_protocol.hpp>
 #include <boost/beast/core.hpp>
@@ -10,7 +10,7 @@
 #include <iostream>
 #include <thread>
 #include <unistd.h>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 namespace net = boost::asio;
 namespace http = boost::beast::http;
 using Local = net::local::stream_protocol;

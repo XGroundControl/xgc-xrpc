@@ -14,7 +14,7 @@ ownership, the bootstrap input loader and bounded diagnostics.
 ## Explicit ownership and plain limits
 
 ```python
-from xgc2_xrpc import Client, Host, Limits, Runtime, new_instance_id
+from xgc_xrpc import Client, Host, Limits, Runtime, new_instance_id
 
 runtime = Runtime()  # one IO thread and one bounded blocking pool
 boot_id = new_instance_id()
@@ -94,7 +94,7 @@ asynchronous calls.
 
 ```python
 from aiohttp import web
-from xgc2_xrpc import AppRouter, Host, Limits, RawStreamResponse, iter_body
+from xgc_xrpc import AppRouter, Host, Limits, RawStreamResponse, iter_body
 
 router = AppRouter()
 
@@ -136,7 +136,7 @@ transport and never serialize another HTTP response.
 Bounded WebSocket handlers use the native response subclass:
 
 ```python
-from xgc2_xrpc import BoundedWebSocketResponse
+from xgc_xrpc import BoundedWebSocketResponse
 
 async def websocket(request):
     ws = BoundedWebSocketResponse(
@@ -186,7 +186,7 @@ transport support; they reject certificate/hostname verification disablement.
 ## Outbound WebSocket
 
 ```python
-from xgc2_xrpc import WebSocketClient
+from xgc_xrpc import WebSocketClient
 
 sockets = WebSocketClient("wss://upstream.example", runtime=runtime,
                           tls_context=verified_tls)

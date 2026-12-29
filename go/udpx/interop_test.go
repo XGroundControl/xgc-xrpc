@@ -18,13 +18,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
-	"github.com/XGC-Team/xgc2-xrpc/go/udpx"
-	"github.com/XGC-Team/xgc2-xrpc/go/udpx/udptest"
+	"github.com/XGroundControl/xgc-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go/udpx"
+	"github.com/XGroundControl/xgc-xrpc/go/udpx/udptest"
 )
 
 // Go client <-> test server in another process (the C++ udp.v1 library in CI),
-// through the fault proxy. The server binary is named by XGC2_XRPC_UDP_INTEROP_SERVER and
+// through the fault proxy. The server binary is named by XGC_XRPC_UDP_INTEROP_SERVER and
 // follows this command line and contract; udptest/cmd/udpx-interop-server is
 // the Go reference of it:
 //
@@ -43,7 +43,7 @@ import (
 //
 // The server serves only the key --key-id of FILE, answers requests of
 // unknown methods not_found or invalid_argument, and exits on SIGTERM.
-const interopServerEnv = "XGC2_XRPC_UDP_INTEROP_SERVER"
+const interopServerEnv = "XGC_XRPC_UDP_INTEROP_SERVER"
 
 type interopServer struct {
 	t        *testing.T

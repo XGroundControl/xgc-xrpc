@@ -1,5 +1,5 @@
-#include "xgc2/xrpc/bounded_output.hpp"
-#include "xgc2/xrpc/http.hpp"
+#include "xgc/xrpc/bounded_output.hpp"
+#include "xgc/xrpc/http.hpp"
 #include <cassert>
 #include <cerrno>
 #include <cstring>
@@ -16,7 +16,7 @@
 #include <sys/un.h>
 #include <thread>
 #include <unistd.h>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 using namespace std::chrono;
 struct Directory {
   std::string path;

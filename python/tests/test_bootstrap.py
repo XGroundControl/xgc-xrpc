@@ -18,7 +18,7 @@ from unittest.mock import patch
 
 import httpx
 
-from xgc2_xrpc.bootstrap import BootstrapBinding, BootstrapInput, load_bootstrap_input
+from xgc_xrpc.bootstrap import BootstrapBinding, BootstrapInput, load_bootstrap_input
 
 
 CORPUS = json.loads((Path(__file__).resolve().parents[2] / "contracts/fixtures/bootstrap.json").read_text())
@@ -151,7 +151,7 @@ class BootstrapTests(unittest.TestCase):
         fifo = os.path.join(self.directory.name, "fifo")
         os.mkfifo(fifo, 0o600)
         process = subprocess.run([sys.executable, "-c",
-            "import sys; from xgc2_xrpc.bootstrap import load_bootstrap_input; load_bootstrap_input(sys.argv[1],role='client')",
+            "import sys; from xgc_xrpc.bootstrap import load_bootstrap_input; load_bootstrap_input(sys.argv[1],role='client')",
             fifo], capture_output=True, timeout=2)
         self.assertNotEqual(process.returncode, 0)
         self.assertIn(b"ValueError", process.stderr)
@@ -160,7 +160,7 @@ class BootstrapTests(unittest.TestCase):
         path = self.write_input()
         original_read = os.read
         before = len(os.listdir("/proc/self/fd"))
-        with patch("xgc2_xrpc.bootstrap.os.read", side_effect=lambda fd, count: original_read(fd, min(count, 3))):
+        with patch("xgc_xrpc.bootstrap.os.read", side_effect=lambda fd, count: original_read(fd, min(count, 3))):
             self.assertEqual(load_bootstrap_input(path, role="client").binding.service, "fixture")
         self.assertEqual(len(os.listdir("/proc/self/fd")), before)
         payload = Path(path).read_bytes()
@@ -178,7 +178,7 @@ class BootstrapTests(unittest.TestCase):
                     stream.write(b" ")
             return original_read(fd, count)
 
-        with patch("xgc2_xrpc.bootstrap.os.read", side_effect=grow_and_read):
+        with patch("xgc_xrpc.bootstrap.os.read", side_effect=grow_and_read):
             with self.assertRaises(ValueError):
                 load_bootstrap_input(path, role="client")
         self.assertTrue(grown)
@@ -204,7 +204,7 @@ class BootstrapTests(unittest.TestCase):
             return original_read(fd, count)
 
         try:
-            with patch("xgc2_xrpc.bootstrap.os.read", side_effect=replace_parent):
+            with patch("xgc_xrpc.bootstrap.os.read", side_effect=replace_parent):
                 loaded = load_bootstrap_input(path, role="client")
             self.assertEqual(loaded.binding.service, "fixture")
             self.assertEqual(loaded.application["marker"], "original")

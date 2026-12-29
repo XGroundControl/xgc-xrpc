@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go"
 )
 
 func TestSubscribeHTTPEventsUsesProductLoopbackOriginAndSharedResume(t *testing.T) {
@@ -44,7 +44,7 @@ func TestSubscribeHTTPEventsUsesProductLoopbackOriginAndSharedResume(t *testing.
 func TestSubscribeHTTPEventsRejectsUntrustedOriginsAndSharedInvalidArguments(t *testing.T) {
 	withCredentials := url.URL{Scheme: "https", Host: "example.org", User: url.UserPassword("fixture", t.Name())}
 	for _, origin := range []string{
-		"http://192.168.1.2:8788", "http://localhost:8788", "http://example.com",
+		"http://192.0.2.2:8788", "http://localhost:8788", "http://example.com",
 		withCredentials.String(), "https://example.com/path", "https://example.com?token=secret",
 		"https://example.com#fragment", "https://example.com?", "https://example.com#", (&url.URL{Scheme: "file", Path: "/tmp/events"}).String(), "https:///missing-host",
 	} {

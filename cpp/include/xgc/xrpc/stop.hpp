@@ -10,7 +10,7 @@
 #include <thread>
 #include <utility>
 
-namespace xgc2::xrpc {
+namespace xgc::xrpc {
 namespace detail {
 struct StopNode {
   StopNode *previous = nullptr, *next = nullptr;
@@ -194,4 +194,4 @@ bool wait_until(std::condition_variable &condition,
   }
   return true;
 }
-} // namespace xgc2::xrpc
+} // namespace xgc::xrpc

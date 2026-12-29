@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-from xgc2_xrpc import Client, Runtime, TransportError, UnixLease
+from xgc_xrpc import Client, Runtime, TransportError, UnixLease
 
 
 class UnixTests(unittest.TestCase):
@@ -45,7 +45,7 @@ class UnixTests(unittest.TestCase):
     def test_sigkill_stale_inode_explicit_reclaim_restart_and_old_instance_rejected(self):
         script="""
 import sys,time
-from xgc2_xrpc import Host,Runtime
+from xgc_xrpc import Host,Runtime
 path,boot,reclaim=sys.argv[1:]
 calls=0
 async def echo(context,value):

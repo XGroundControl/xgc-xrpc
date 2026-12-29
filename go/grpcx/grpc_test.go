@@ -2,8 +2,8 @@ package grpcx
 
 import (
 	"context"
-	"github.com/XGC-Team/xgc2-xrpc/go"
-	unixlease "github.com/XGC-Team/xgc2-xrpc/go/unix"
+	"github.com/XGroundControl/xgc-xrpc/go"
+	unixlease "github.com/XGroundControl/xgc-xrpc/go/unix"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/health"

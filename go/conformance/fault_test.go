@@ -14,10 +14,10 @@ import (
 	"testing"
 	"time"
 
-	xrpc "github.com/XGC-Team/xgc2-xrpc/go"
-	"github.com/XGC-Team/xgc2-xrpc/go/grpcx"
-	"github.com/XGC-Team/xgc2-xrpc/go/httpx"
-	leaseapi "github.com/XGC-Team/xgc2-xrpc/go/unix"
+	xrpc "github.com/XGroundControl/xgc-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go/grpcx"
+	"github.com/XGroundControl/xgc-xrpc/go/httpx"
+	leaseapi "github.com/XGroundControl/xgc-xrpc/go/unix"
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/emptypb"
 )

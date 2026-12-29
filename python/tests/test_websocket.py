@@ -11,8 +11,8 @@ from unittest.mock import patch
 import aiohttp
 from aiohttp import web
 
-from xgc2_xrpc import AppRouter, Host, Client, Limits, Runtime, Fault, TransportError
-from xgc2_xrpc.websocket import WebSocketClient
+from xgc_xrpc import AppRouter, Host, Client, Limits, Runtime, Fault, TransportError
+from xgc_xrpc.websocket import WebSocketClient
 
 # One character that takes three bytes in UTF-8: the limits count payload bytes, not characters.
 THREE_BYTES = "\u2713"
@@ -362,7 +362,7 @@ class WebSocketTests(unittest.TestCase):
     def test_expired_prevalidation_and_modified_tls_context_do_not_create_pool(self):
         client = self.client("ws://127.0.0.1:1")
         async def consume(socket): pass
-        with patch("xgc2_xrpc.websocket.aiohttp.ClientSession", side_effect=AssertionError("native construction")):
+        with patch("xgc_xrpc.websocket.aiohttp.ClientSession", side_effect=AssertionError("native construction")):
             with self.assertRaises(TransportError) as caught: client.consume("/expired", consume, timeout=1e-12)
             self.assertEqual(caught.exception.disposition, "not_sent")
             context = ssl.create_default_context()
@@ -377,7 +377,7 @@ class WebSocketTests(unittest.TestCase):
     def test_validation_precedes_native_session_and_explicit_tls_is_verified(self):
         client = self.client("ws://127.0.0.1:1")
         async def consume(socket): pass
-        with patch("xgc2_xrpc.websocket.aiohttp.ClientSession", side_effect=AssertionError("native construction")):
+        with patch("xgc_xrpc.websocket.aiohttp.ClientSession", side_effect=AssertionError("native construction")):
             for options in ({"timeout": float("inf")}, {"timeout": 0}, {"timeout": 1, "max_msg_bytes": 0},
                             {"timeout": 1, "headers": (("Host", "foreign"),)},
                             {"timeout": 1, "headers": (("X-Test", "bad\r\nheader"),)},
@@ -400,7 +400,7 @@ class WebSocketTests(unittest.TestCase):
         origin, _ = self.serve(self.echo)
         client = self.client(origin)
         async def consume(socket): pass
-        with patch("xgc2_xrpc.websocket.aiohttp.ClientSession", side_effect=RuntimeError("factory failed")):
+        with patch("xgc_xrpc.websocket.aiohttp.ClientSession", side_effect=RuntimeError("factory failed")):
             with self.assertRaisesRegex(RuntimeError, "factory failed"):
                 client.consume("/failure", consume, timeout=1)
         self.assertEqual(self.runtime.session_count(), 1)

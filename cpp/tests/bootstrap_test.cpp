@@ -1,4 +1,4 @@
-#include "xgc2/xrpc/bootstrap.hpp"
+#include "xgc/xrpc/bootstrap.hpp"
 #include <boost/property_tree/json_parser.hpp>
 #include <array>
 #include <cassert>
@@ -17,7 +17,7 @@
 #include <openssl/rsa.h>
 #include <openssl/x509v3.h>
 
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 using namespace std::chrono_literals;
 
 struct Directory {

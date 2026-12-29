@@ -1,12 +1,12 @@
 #pragma once
 // Serves a MethodRouter on an http.v1 host under POST /v1/call/<service>/<Method>.
-// Header only; link XgcXrpc::http. The transport-independent router comes
+// Header only; link xgc_xrpc::http. The transport-independent router comes
 // from method.hpp in both standalone HTTP and combined SDK installations.
 #include "http.hpp"
 #include "method.hpp"
 #include <cctype>
 
-namespace xgc2::xrpc {
+namespace xgc::xrpc {
 namespace method_detail {
 class HttpSink final : public MethodReply::Sink {
 public:
@@ -103,4 +103,4 @@ inline bool handle_method_call(const MethodRouter &router, HttpRequest &request,
   }
   return true;
 }
-} // namespace xgc2::xrpc
+} // namespace xgc::xrpc

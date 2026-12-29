@@ -1,4 +1,4 @@
-#include "xgc2/xrpc/stop.hpp"
+#include "xgc/xrpc/stop.hpp"
 #include <atomic>
 #include <cassert>
 #include <condition_variable>
@@ -8,7 +8,7 @@
 #include <mutex>
 #include <thread>
 #include <vector>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 using namespace std::chrono;
 
 void states_and_sharing() {

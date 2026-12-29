@@ -11,7 +11,7 @@ import threading
 import time
 import tracemalloc
 
-from xgc2_xrpc import Client, Host, Limits, Runtime
+from xgc_xrpc import Client, Host, Limits, Runtime
 
 
 def sample():

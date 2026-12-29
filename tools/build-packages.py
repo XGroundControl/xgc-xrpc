@@ -144,14 +144,14 @@ def write_python_copyright(site, doc_dir, apache_text):
         "Upstream-Contact: XGroundControl Maintainers <apt@xgroundcontrol.com>",
         "Source: https://github.com/XGroundControl/xgc-xrpc",
         "",
-        "Files: usr/lib/xgc2/xrpc/python/lib/python*/site-packages/xgc2_xrpc/*",
+        "Files: usr/lib/xgc/xrpc/python/lib/python*/site-packages/xgc_xrpc/*",
         "Copyright: 2026 XGC Team",
         "License: Apache-2.0",
         " Full Apache License 2.0 text appears in the standalone Apache-2.0 stanza below.",
     ]
     bundled_names = []
     for dist_info in sorted(site.glob("*.dist-info")):
-        if dist_info.name.startswith("xgc2_xrpc-"):
+        if dist_info.name.startswith("xgc_xrpc-"):
             continue
         meta_name, meta_ver, meta_lic, meta_author, meta_home = _parse_python_metadata(dist_info / "METADATA")
         display_name = meta_name or dist_info.name.rsplit("-", 1)[0]
@@ -176,7 +176,7 @@ def write_python_copyright(site, doc_dir, apache_text):
                 continue
             inline_parts.append(f"--- {rel} ---\n{txt.rstrip()}")
         chunks.append("")
-        chunks.append(f"Files: usr/lib/xgc2/xrpc/python/lib/python*/site-packages/{dist_info.name}/*")
+        chunks.append(f"Files: usr/lib/xgc/xrpc/python/lib/python*/site-packages/{dist_info.name}/*")
         chunks.append(f"Copyright: {meta_author or (display_name + ' contributors')}")
         if meta_home:
             chunks.append(f"Comment: Bundled Python package {display_name} {display_ver} ({meta_home})")
@@ -229,7 +229,7 @@ def build_cpp(args, source, work, out, version, sdk_version, components):
     multiarch = run(["dpkg-architecture", "-qDEB_HOST_MULTIARCH"], capture=True)
     flags = ["-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_INSTALL_PREFIX=/usr",
              "-DCMAKE_INSTALL_LIBDIR=lib/" + multiarch, "-DBUILD_TESTING=OFF",
-             "-DXGC2_XRPC_COMPONENTS=" + ";".join(components), "-DCMAKE_CXX_COMPILER=" + args.cxx]
+             "-DXGC_XRPC_COMPONENTS=" + ";".join(components), "-DCMAKE_CXX_COMPILER=" + args.cxx]
     if args.cmake_prefix:
         flags.append("-DCMAKE_PREFIX_PATH=" + ";".join(args.cmake_prefix))
     run(["cmake", source] + flags, cwd=build)
@@ -238,7 +238,7 @@ def build_cpp(args, source, work, out, version, sdk_version, components):
         run(["cmake", "-DCMAKE_INSTALL_COMPONENT=" + component, "-P", "cmake_install.cmake"],
             cwd=build, env={"DESTDIR": str(stage / component)})
     lib_relative = Path("usr/lib") / multiarch
-    cmake_relative = lib_relative / "cmake/XgcXrpc"
+    cmake_relative = lib_relative / "cmake/xgc_xrpc"
     roots = {}
     accounted = set()
     abi = {}
@@ -253,22 +253,22 @@ def build_cpp(args, source, work, out, version, sdk_version, components):
         for component in package["components"]:
             installed = stage / component
             lib = installed / lib_relative
-            actual = lib / ("libxgc2_xrpc_" + component + ".so." + sdk_version)
+            actual = lib / ("libxgc_xrpc_" + component + ".so." + sdk_version)
             info = elf_info(actual, args.distribution, args.architecture)
-            expected_soname = "libxgc2_xrpc_" + component + ".so." + str(generation)
+            expected_soname = "libxgc_xrpc_" + component + ".so." + str(generation)
             if info["soname"] != expected_soname:
                 raise ValueError("unexpected SONAME: " + str(info))
             abi[actual.name] = info
             for file in (actual, lib / expected_soname):
                 copy_link(file, roots[runtime] / lib_relative)
                 accounted.add(file)
-            link = lib / ("libxgc2_xrpc_" + component + ".so")
+            link = lib / ("libxgc_xrpc_" + component + ".so")
             copy_link(link, roots[dev] / lib_relative)
             accounted.add(link)
-            shlibs[runtime] += "libxgc2_xrpc_%s %d %s (>= %s)\n" % (component, generation, runtime, version)
-            headers = installed / "usr/include/xgc2/xrpc"
+            shlibs[runtime] += "libxgc_xrpc_%s %d %s (>= %s)\n" % (component, generation, runtime, version)
+            headers = installed / "usr/include/xgc/xrpc"
             for header in sorted(headers.glob("*")):
-                copy_link(header, roots[dev] / "usr/include/xgc2/xrpc")
+                copy_link(header, roots[dev] / "usr/include/xgc/xrpc")
                 accounted.add(header)
             for cmake in sorted((installed / cmake_relative).glob("*")):
                 copy_link(cmake, roots[dev] / cmake_relative)
@@ -300,7 +300,7 @@ def build_cpp(args, source, work, out, version, sdk_version, components):
                 argv += ["-l" + str(path) for path in search]
                 argv += ["-S" + str(Path(p).resolve()) for p in args.shlibdeps_package_root]
                 argv += ["-l" + str(Path(p).resolve()) for p in args.shlibdeps_library_path]
-                argv += ["-e" + str(roots[name] / lib_relative / ("libxgc2_xrpc_" + c + ".so." + sdk_version)) for c in package["components"]]
+                argv += ["-e" + str(roots[name] / lib_relative / ("libxgc_xrpc_" + c + ".so." + sdk_version)) for c in package["components"]]
                 depends = run(argv, cwd=deps_work, capture=True)
                 if not depends.startswith("shlibs:Depends=") or not depends.split("=", 1)[1]:
                     raise ValueError("dpkg-shlibdeps produced no runtime dependencies")
@@ -312,7 +312,7 @@ def build_cpp(args, source, work, out, version, sdk_version, components):
                 "Package: " + name + "\nVersion: " + version + "\nArchitecture: " + args.architecture +
                 "\nMulti-Arch: same\nSection: " + ("libs" if runtime else "libdevel") +
                 "\nPriority: optional\nMaintainer: XGroundControl Maintainers <apt@xgroundcontrol.com>\nDepends: " + depends +
-                "\nDescription: XGC2 XRPC " + ("native shared library" if runtime else "C++17 development interface") +
+                "\nDescription: XRPC " + ("native shared library" if runtime else "C++17 development interface") +
                 " (" + ", ".join(package["components"]) + ")\n Bounded transport SDK; providers own their domain and lifecycle.\n")
             doc = roots[name] / "usr/share/doc" / name
             doc.mkdir(parents=True)
@@ -330,7 +330,7 @@ def build_cpp(args, source, work, out, version, sdk_version, components):
                 " libstdc++) are declared in Depends and remain under their own Debian licenses.",
                 _dep5_body(apache_text),
             ]
-            if name == "libxgc-xrpc2":
+            if name == "libxgc-xrpc3":
                 if "http" in package["components"]:
                     bsl_text = extract_boost_bsl10()
                     cp_chunks += [
@@ -338,7 +338,7 @@ def build_cpp(args, source, work, out, version, sdk_version, components):
                         "Files: third-party/boost-headers/*",
                         "Copyright: Boost contributors (Boost.Asio, Boost.Beast, Boost.PropertyTree)",
                         "License: BSL-1.0",
-                        "Comment: Header-only Boost templates compiled into libxgc2_xrpc_http.so.",
+                        "Comment: Header-only Boost templates compiled into libxgc_xrpc_http.so.",
                         _dep5_body(bsl_text),
                     ]
                 if "json_http" in package["components"]:
@@ -403,7 +403,7 @@ def build_python_deb(args, wheel, work, out, version, apache_license_text=None):
     root = work / "deb-roots" / name
     (root / "DEBIAN").mkdir(parents=True)
     python_version = run([args.python, "-c", "import sys; print('%d.%d' % sys.version_info[:2])"], capture=True)
-    private = root / "usr/lib/xgc2/xrpc/python"
+    private = root / "usr/lib/xgc/xrpc/python"
     run([args.python, "-m", "venv", "--system-site-packages", "--without-pip", "--symlinks", private])
     site = private / "lib" / ("python" + python_version) / "site-packages"
     # Shell activation embeds the build path and is not a consumer interface.
@@ -424,7 +424,7 @@ def build_python_deb(args, wheel, work, out, version, apache_license_text=None):
     (root / "DEBIAN/control").write_text(
         "Package: " + name + "\nVersion: " + version + "\nArchitecture: " + args.architecture +
         "\nSection: python\nPriority: optional\nMaintainer: XGroundControl Maintainers <apt@xgroundcontrol.com>\n"
-        "Depends: python3 (>= " + python_version + "), python3 (<< " + next_python + ")\nDescription: XGC2 Python XRPC runtime\n"
+        "Depends: python3 (>= " + python_version + "), python3 (<< " + next_python + ")\nDescription: XGC Python XRPC runtime\n"
         " Private Python SDK and offline dependency closure using the system interpreter.\n")
     deb = out / (name + "_" + version + "_" + args.architecture + ".deb")
     installed = json.loads(report.read_text())["install"]
@@ -441,7 +441,7 @@ def build_python_deb(args, wheel, work, out, version, apache_license_text=None):
             locked[key] = (match.group(2), set(re.findall(r"--hash=sha256:([0-9a-f]{64})", block)))
     for item in dependencies:
         key = re.sub(r"[-_.]+", "-", item["name"]).lower()
-        if key == "xgc2-xrpc":
+        if key == "xgc-xrpc":
             if item["sha256"] != digest(wheel):
                 raise ValueError("installed Python SDK differs from its wheel")
         elif key not in locked or item["version"] != locked[key][0] or item["sha256"] not in locked[key][1]:
@@ -575,27 +575,27 @@ def main():
         wheels.mkdir()
         run([args.python, "-m", "pip", "wheel", "--no-deps", "--no-index", "--no-build-isolation",
              "--wheel-dir", wheels, source / "python"])
-        found = list(wheels.glob("xgc2_xrpc-" + sdk_version + "-*.whl"))
+        found = list(wheels.glob("xgc_xrpc-" + sdk_version + "-*.whl"))
         if len(found) != 1:
             raise ValueError("expected one exact-version Python wheel")
         shutil.copy2(found[0], out / found[0].name)
         evidence["artifacts"].append({"kind": "python", "path": found[0].name})
         evidence["artifacts"].append(build_python_deb(args, found[0], work, out, version, read_apache_license(source)))
     if "go" in languages:
-        name = "xgc2-xrpc-go-" + sdk_version + ".tar.gz"
+        name = "xgc-xrpc-go-" + sdk_version + ".tar.gz"
         tar_source(source / "go", out / name, "go", args.source_date_epoch)
         evidence["artifacts"].append({"kind": "go", "path": name})
     if "rust" in languages:
         cargo_target = work / "cargo-target"
         run(["cargo", "package", "--offline", "--locked", "--no-verify", "--allow-dirty", "--manifest-path",
              source / "rust/Cargo.toml", "--target-dir", cargo_target])
-        crate = cargo_target / "package" / ("xgc2-xrpc-" + sdk_version + ".crate")
+        crate = cargo_target / "package" / ("xgc-xrpc-" + sdk_version + ".crate")
         shutil.copy2(crate, out / crate.name)
         evidence["artifacts"].append({"kind": "rust", "path": crate.name})
     if "node" in languages:
         node_sha = args.node_source_sha or source_sha
         if args.node_tarball:
-            name = "xgc2-xrpc-" + sdk_version + ".tgz"
+            name = "xgc-xrpc-" + sdk_version + ".tgz"
             shutil.copyfile(args.node_tarball, out / name)
             if digest(out / name) != args.node_tarball_sha256:
                 raise ValueError("pinned Node artifact changed while copying")

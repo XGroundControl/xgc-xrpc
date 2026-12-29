@@ -26,10 +26,10 @@ async function main() {
   const expected = fs.realpathSync(expectedArgument);
 
   phase = "installed-package-resolution";
-  const entry = fs.realpathSync(createRequire(import.meta.url).resolve("@xgc2/xrpc-client"));
+  const entry = fs.realpathSync(createRequire(import.meta.url).resolve("@xgc/xrpc-client"));
   assert.equal(entry, path.join(expected, "dist", "index.js"));
   const manifest = JSON.parse(fs.readFileSync(path.join(expected, "package.json"), "utf8"));
-  assert.equal(manifest.name, "@xgc2/xrpc-client");
+  assert.equal(manifest.name, "@xgc/xrpc-client");
   assert.equal(manifest.version, expectedVersion);
   assert.equal(manifest.license, "Apache-2.0");
   assert.equal(manifest.type, "module");
@@ -39,7 +39,7 @@ async function main() {
   }
 
   phase = "public-exports";
-  const client = await import("@xgc2/xrpc-client");
+  const client = await import("@xgc/xrpc-client");
   for (const name of ["call", "events", "XrpcError"]) assert.equal(typeof client[name], "function", name);
 
   phase = "local-server";

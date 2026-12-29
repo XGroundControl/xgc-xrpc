@@ -14,7 +14,7 @@
 #include <string_view>
 #include <utility>
 
-namespace xgc2::xrpc::udp {
+namespace xgc::xrpc::udp {
 namespace {
 using SteadyClock = std::chrono::steady_clock;
 
@@ -137,4 +137,4 @@ Response Client::call(std::string_view endpoint, std::uint32_t key_id, std::stri
   }
   return response;
 }
-} // namespace xgc2::xrpc::udp
+} // namespace xgc::xrpc::udp

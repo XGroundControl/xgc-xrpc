@@ -12,7 +12,7 @@ use std::{
     thread,
     time::Duration,
 };
-use xgc2_xrpc::{
+use xgc_xrpc::{
     handler, BlockingClient, CallError, Disposition, Fault, Host, Limits, Method, Runtime,
     RuntimeOptions,
 };

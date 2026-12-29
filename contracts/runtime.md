@@ -1,4 +1,4 @@
-# XGC2 XRPC runtime contract
+# XRPC runtime contract
 
 XRPC owns the mechanics of communication between processes and hosts: listening and
 dialing, framing, request correlation, deadlines, cancellation, the error vocabulary,
@@ -137,7 +137,7 @@ three dispositions:
 | `response_received` | The peer answered. This includes error answers and answers the client refuses, such as a body larger than its response limit. It says nothing about success. |
 
 All client SDKs implement the same three values: Go `xrpc.CallError.Disposition`,
-C++ `xgc2::xrpc::Delivery` (also `udp::Delivery`), Rust `Disposition`, Python
+C++ `xgc::xrpc::Delivery` (also `udp::Delivery`), Rust `Disposition`, Python
 `NOT_SENT`/`OUTCOME_UNKNOWN`/`RESPONSE_RECEIVED` on `TransportError`, `Fault` and
 `Response`, and Node and TypeScript `disposition`. A failure to receive is a client-side
 property, not a claim that the server rejected the request.
@@ -331,11 +331,11 @@ README lists its fields.
 ## Language packages
 
 All packages carry one product version (0.2.1). Go: `go/`, module
-`github.com/XGC-Team/xgc2-xrpc/go`, Go 1.24, native `net/http` and gRPC, no cgo. C++: `cpp/`,
-namespace `xgc2::xrpc`, C++17, one shared library per component selected with
-`XGC2_XRPC_COMPONENTS` (`unix diagnostics bootstrap http json_http grpc udp`), GNU 7.5 for
+`github.com/XGroundControl/xgc-xrpc/go`, Go 1.24, native `net/http` and gRPC, no cgo. C++: `cpp/`,
+namespace `xgc::xrpc`, C++17, one shared library per component selected with
+`XGC_XRPC_COMPONENTS` (`unix diagnostics bootstrap http json_http grpc udp`), GNU 7.5 for
 `udp` and GNU 9 for the Boost.Beast components, clang 10 and newer. Python: `python/`, import
-`xgc2_xrpc`, Python 3.8. Rust: `rust/`, crate `xgc2-xrpc`, Rust 1.85. Node: `node/`, package
-`@xgc2/xrpc`, Node 20. TypeScript: `ts/`, package `@xgc2/xrpc-client`, ESM for browsers and
+`xgc_xrpc`, Python 3.8. Rust: `rust/`, crate `xgc-xrpc`, Rust 1.85. Node: `node/`, package
+`@xgc/xrpc`, Node 20. TypeScript: `ts/`, package `@xgc/xrpc-client`, ESM for browsers and
 Node 20. Products import the package; they do not copy its listener, parser, deadline or
 cleanup code.

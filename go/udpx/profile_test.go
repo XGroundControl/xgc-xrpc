@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
-	"github.com/XGC-Team/xgc2-xrpc/go/udpx"
+	"github.com/XGroundControl/xgc-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go/udpx"
 )
 
 func newProfile(t testing.TB, ring *udpx.KeyRing) *udpx.Profile {

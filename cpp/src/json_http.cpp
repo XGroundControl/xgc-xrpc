@@ -1,8 +1,8 @@
-#include "xgc2/xrpc/json_http.hpp"
-#include "xgc2/xrpc/bounded_output.hpp"
+#include "xgc/xrpc/json_http.hpp"
+#include "xgc/xrpc/bounded_output.hpp"
 #include <set>
 
-namespace xgc2::xrpc {
+namespace xgc::xrpc {
 namespace {
 struct RejectedJson {};
 HttpResponse bounded_error(int status, const std::string &code,
@@ -110,4 +110,4 @@ void JsonHttpHandler::operator()(HttpRequest request, HttpReply raw_reply) const
   typed.deadline = request.deadline;
   handler_(std::move(typed), std::move(reply));
 }
-} // namespace xgc2::xrpc
+} // namespace xgc::xrpc

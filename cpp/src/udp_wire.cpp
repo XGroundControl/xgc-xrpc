@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-namespace xgc2::xrpc::udp {
+namespace xgc::xrpc::udp {
 namespace detail {
 namespace {
 constexpr char magic[4] = {'X', 'R', 'U', '1'};
@@ -295,4 +295,4 @@ std::string error_body(Status status, std::string_view message, std::string_view
   out.push_back('}');
   return out;
 }
-} // namespace xgc2::xrpc::udp
+} // namespace xgc::xrpc::udp

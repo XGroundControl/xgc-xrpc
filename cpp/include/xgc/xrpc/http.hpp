@@ -13,7 +13,7 @@
 #include <utility>
 #include <vector>
 
-namespace xgc2 {
+namespace xgc {
 namespace xrpc {
 class Diagnostics;
 using Clock = std::chrono::steady_clock;
@@ -180,4 +180,4 @@ private:
   std::unique_ptr<Impl> impl_;
 };
 } // namespace xrpc
-} // namespace xgc2
+} // namespace xgc

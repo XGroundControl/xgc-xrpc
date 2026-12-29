@@ -1,4 +1,4 @@
-#include "xgc2/xrpc/http.hpp"
+#include "xgc/xrpc/http.hpp"
 #include <cassert>
 #include <cstring>
 #include <map>
@@ -8,7 +8,7 @@
 #include <thread>
 #include <unistd.h>
 
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 using namespace std::chrono_literals;
 namespace {
 struct Peer {

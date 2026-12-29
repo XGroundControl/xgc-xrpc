@@ -61,7 +61,7 @@ class PythonCopyright(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp) / "site"
             doc = Path(tmp) / "doc"
-            (site / "xgc2_xrpc-0.2.1.dist-info").mkdir(parents=True)
+            (site / "xgc_xrpc-0.2.1.dist-info").mkdir(parents=True)
             dist = site / "demo_pkg-1.2.3.dist-info"
             (dist / "licenses").mkdir(parents=True)
             (dist / "METADATA").write_text("Name: demo-pkg\nVersion: 1.2.3\nLicense: MIT\nAuthor: Demo Author\n", encoding="utf-8")

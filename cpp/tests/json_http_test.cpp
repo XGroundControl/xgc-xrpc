@@ -1,9 +1,9 @@
-#include "xgc2/xrpc/json_http.hpp"
+#include "xgc/xrpc/json_http.hpp"
 #include <cassert>
 #include <filesystem>
 #include <iostream>
 #include <thread>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 using namespace std::chrono;
 
 void syntax() {

@@ -15,7 +15,7 @@ use std::{
     thread,
     time::{Duration, Instant},
 };
-use xgc2_xrpc::{
+use xgc_xrpc::{
     ffi::{
         BindOptions, BindV1, BytesV1, ForeignRequest, ForeignRuntime, HandlerV1, HttpCapsV1,
         RequestV1, RuntimeApiV1, RuntimeExport, ABI_VERSION_V1, INVALID_ARGUMENT, OK,
@@ -31,7 +31,7 @@ use std::{
     ptr,
     sync::{atomic::{AtomicUsize, Ordering}, Condvar, Mutex},
 };
-use xgc2_xrpc::ffi::{BindOptions, ForeignHost, ForeignRequest, ForeignRuntime, HttpCapsV1, RuntimeApiV1};
+use xgc_xrpc::ffi::{BindOptions, ForeignHost, ForeignRequest, ForeignRuntime, HttpCapsV1, RuntimeApiV1};
 
 static ENTERED: AtomicUsize = AtomicUsize::new(0);
 static DESTROYED: AtomicUsize = AtomicUsize::new(0);
@@ -46,7 +46,7 @@ impl Drop for UserData {
 
 #[no_mangle]
 pub extern "C" fn consumer_sdk_symbol() -> *const c_void {
-    xgc2_xrpc::new_instance_id as *const () as *const c_void
+    xgc_xrpc::new_instance_id as *const () as *const c_void
 }
 #[no_mangle]
 pub extern "C" fn consumer_entered() -> usize { ENTERED.load(Ordering::SeqCst) }
@@ -97,7 +97,7 @@ pub unsafe extern "C" fn consumer_bind(api: *const RuntimeApiV1, path: *const u8
                 }
                 let result = br#"{"ok":true}"#;
                 if result.len() > output.len() {
-                    return Err(xgc2_xrpc::Fault::new("resource_exhausted", "response buffer full"));
+                    return Err(xgc_xrpc::Fault::new("resource_exhausted", "response buffer full"));
                 }
                 output[..result.len()].copy_from_slice(result);
                 Ok(result.len())
@@ -134,7 +134,7 @@ fn fixture() -> &'static Fixture {
         std::fs::create_dir_all(&source).unwrap();
         std::fs::write(source.join("lib.rs"), CONSUMER).unwrap();
         let manifest = format!(
-            "[package]\nname=\"xrpc-ffi-consumer\"\nversion=\"0.0.0\"\nedition=\"2021\"\n\n[lib]\ncrate-type=[\"cdylib\"]\n\n[dependencies]\nxgc2-xrpc={{path={:?}}}\nlibc=\"0.2\"\n",
+            "[package]\nname=\"xrpc-ffi-consumer\"\nversion=\"0.0.0\"\nedition=\"2021\"\n\n[lib]\ncrate-type=[\"cdylib\"]\n\n[dependencies]\nxgc-xrpc={{path={:?}}}\nlibc=\"0.2\"\n",
             env!("CARGO_MANIFEST_DIR")
         );
         std::fs::write(root.join("Cargo.toml"), manifest).unwrap();
@@ -500,7 +500,7 @@ fn retained_callback(global_calls: usize, workers: usize) {
         ha.close().is_err(),
         "non-cooperative foreign callback cannot report close success"
     );
-    assert!(xgc2_xrpc::UnixLease::reserve(&pa, true).is_err());
+    assert!(xgc_xrpc::UnixLease::reserve(&pa, true).is_err());
     let retained_endpoint_rejects_bind = || {
         let foreign = unsafe { ForeignRuntime::from_api(b.api()) }.unwrap();
         let retry = foreign.bind_http(
@@ -530,7 +530,7 @@ fn retained_callback(global_calls: usize, workers: usize) {
         "active foreign callback must retain its module library pin"
     );
     assert_eq!(modules.a.count("consumer_destroyed"), 0);
-    assert!(xgc2_xrpc::UnixLease::reserve(&pa, true).is_err());
+    assert!(xgc_xrpc::UnixLease::reserve(&pa, true).is_err());
     retained_endpoint_rejects_bind();
     modules.a.open_gate();
     wait_for("foreign callback/userdata release", || {
@@ -545,7 +545,7 @@ fn retained_callback(global_calls: usize, workers: usize) {
         let stats = runtime.handle().stats();
         stats.in_flight == 0 && stats.blocking_jobs == 0
     });
-    let replacement = xgc2_xrpc::UnixLease::reserve(&pa, true).unwrap();
+    let replacement = xgc_xrpc::UnixLease::reserve(&pa, true).unwrap();
     drop(replacement);
     drop(second);
     hb.close().unwrap();

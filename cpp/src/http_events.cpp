@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <boost/beast/core/string.hpp>
 
-namespace xgc2 {
+namespace xgc {
 namespace xrpc {
 namespace {
 bool valid_cursor(std::string_view value) {
@@ -146,4 +146,4 @@ HttpResponse detail::event_handshake(const HttpRequest &request,
   return {};
 }
 } // namespace xrpc
-} // namespace xgc2
+} // namespace xgc

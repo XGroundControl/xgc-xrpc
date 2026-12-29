@@ -18,7 +18,7 @@ build="${XRPC_BUILD_DIR:-$root/.ci/cpp-$mode-${cxx##*/}}"
 rm -rf "$build"
 mkdir -p "$build"
 cd "$build"
-args=("-DCMAKE_BUILD_TYPE=Release" "-DXGC2_XRPC_COMPONENTS=$components")
+args=("-DCMAKE_BUILD_TYPE=Release" "-DXGC_XRPC_COMPONENTS=$components")
 if [[ -n "$cxx" ]]; then args+=("-DCMAKE_CXX_COMPILER=$cxx"); fi
 read -r -a extra <<< "${XRPC_CMAKE_ARGS:-}"
 cmake "$root" "${args[@]}" "${extra[@]}"
@@ -28,15 +28,15 @@ if [[ "$mode" == full ]]; then
   # Reuse the compiled HTTP libraries, then test precisely what a standalone
   # source consumer receives without a UDP library or system SDK header.
   prefix="$build/http-only"
-  cmake "$root" "-DXGC2_XRPC_COMPONENTS=http" -DBUILD_TESTING=OFF \
+  cmake "$root" "-DXGC_XRPC_COMPONENTS=http" -DBUILD_TESTING=OFF \
     "-DCMAKE_INSTALL_PREFIX=$prefix" -DCMAKE_INSTALL_LIBDIR=lib
   cmake --build . --target install -- "-j${XRPC_JOBS:-2}"
-  cmp "$root/cpp/include/xgc2/xrpc/method.hpp" "$prefix/include/xgc2/xrpc/method.hpp"
-  test ! -e "$prefix/lib/libxgc2_xrpc_udp.so"
+  cmp "$root/cpp/include/xgc/xrpc/method.hpp" "$prefix/include/xgc/xrpc/method.hpp"
+  test ! -e "$prefix/lib/libxgc_xrpc_udp.so"
   mkdir "$build/http-consumer"
   cd "$build/http-consumer"
   cmake "$root/packaging/probes/cpp" -DXRPC_CHECK_HTTP_ONLY=ON \
-    "-DXgcXrpc_DIR=$prefix/lib/cmake/XgcXrpc" "-DCMAKE_CXX_COMPILER=${cxx:-c++}"
+    "-Dxgc_xrpc_DIR=$prefix/lib/cmake/xgc_xrpc" "-DCMAKE_CXX_COMPILER=${cxx:-c++}"
   cmake --build .
   ./http_consumer
 fi

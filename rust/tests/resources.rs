@@ -9,7 +9,7 @@ use std::{
     thread,
     time::{Duration, Instant},
 };
-use xgc2_xrpc::{
+use xgc_xrpc::{
     handler, BlockingClient, Client, Disposition, Host, Limits, Method, Runtime, RuntimeOptions,
 };
 
@@ -990,7 +990,7 @@ fn head_fault_does_not_become_success_when_its_body_is_empty() {
         Limits::default(),
         false,
         handler(
-            |_, _, _| async move { Err(xgc2_xrpc::Fault::new("not_found", "missing resource")) },
+            |_, _, _| async move { Err(xgc_xrpc::Fault::new("not_found", "missing resource")) },
         ),
     )
     .unwrap();

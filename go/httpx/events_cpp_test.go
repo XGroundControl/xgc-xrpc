@@ -11,9 +11,9 @@ import (
 )
 
 func TestCPPEventStreamInterop(t *testing.T) {
-	binary := os.Getenv("XGC2_XRPC_EVENTS_INTEROP_SERVER")
+	binary := os.Getenv("XGC_XRPC_EVENTS_INTEROP_SERVER")
 	if binary == "" {
-		t.Skip("build the C++ event peer and set XGC2_XRPC_EVENTS_INTEROP_SERVER")
+		t.Skip("build the C++ event peer and set XGC_XRPC_EVENTS_INTEROP_SERVER")
 	}
 	// t.TempDir() can exceed the Unix socket pathname limit on long test paths.
 	dir, err := os.MkdirTemp("", "xrpc-ev-")

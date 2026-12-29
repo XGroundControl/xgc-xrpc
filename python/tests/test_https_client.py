@@ -8,7 +8,7 @@ import unittest
 
 from aiohttp import web
 
-from xgc2_xrpc import Client, Endpoint, Runtime, ServiceRef, TransportError
+from xgc_xrpc import Client, Endpoint, Runtime, ServiceRef, TransportError
 
 
 @unittest.skipUnless(shutil.which("openssl"),"local certificate fixture requires openssl")

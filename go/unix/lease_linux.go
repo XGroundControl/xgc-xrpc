@@ -13,7 +13,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go"
 	sys "golang.org/x/sys/unix"
 )
 

@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go"
 )
 
 func TestEdgeResponseBudgetOnNativeWrites(t *testing.T) {

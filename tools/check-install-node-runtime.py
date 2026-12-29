@@ -18,13 +18,13 @@ from node_deb import SDKS
 # What differs between the two SDKs: where the probe lives, how it is called and which
 # installed files it and the negative controls depend on. Paths are relative to the SDK root.
 PROBES = {
-    "node": {"source": ROOT / "packaging/probes/node/installed.cjs", "consumer": "/usr/lib/xgc2/lichtblick-web/xrpc-install-probe.cjs",
+    "node": {"source": ROOT / "packaging/probes/node/installed.cjs", "consumer": "/usr/lib/xgc/host-probe/xrpc-install-probe.cjs",
              "owned": {"sdk_entry": "index.cjs", "worker": "diagnostic-worker.cjs", "ws_entry": "node_modules/ws/index.js",
                        "ws_identity": "node_modules/ws/package.json", "sdk_identity": "package.json", "unix_host": "unix.cjs"},
              "resolved": {"sdk": "index.cjs", "ws": "node_modules/ws/index.js"},
              "negatives": [["missing-worker", "diagnostic-worker.cjs", "missing-worker"], ["missing-ws", "node_modules/ws", "fails"],
                            ["missing-unix-host", "unix.cjs", "fails"]]},
-    "ts": {"source": ROOT / "packaging/probes/ts/installed.mjs", "consumer": "/usr/lib/xgc2/xrpc-client-probe/xrpc-install-probe.mjs",
+    "ts": {"source": ROOT / "packaging/probes/ts/installed.mjs", "consumer": "/usr/lib/xgc/xrpc-client-probe/xrpc-install-probe.mjs",
            "owned": {"sdk_entry": "dist/index.js", "calls": "dist/call.js", "events": "dist/events.js", "sdk_identity": "package.json"},
            "resolved": {"entry": "dist/index.js"},
            "negatives": [["missing-call-module", "dist/call.js", "fails"]]},

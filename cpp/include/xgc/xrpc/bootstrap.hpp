@@ -9,7 +9,7 @@
 #include <utility>
 #include <vector>
 
-namespace xgc2::xrpc {
+namespace xgc::xrpc {
 enum class BootstrapRole { Server, Client };
 enum class GrantPurpose { Runtime, Storage, TlsIdentity, TlsTrust, Authorization, Invalid };
 enum class BootstrapErrorCode { InvalidInput, UnsafeFile, InvalidCredentials,
@@ -113,4 +113,4 @@ private:
 };
 BootstrapInput loadBootstrapInput(std::string_view explicit_path,
                                  BootstrapRole role = BootstrapRole::Server);
-} // namespace xgc2::xrpc
+} // namespace xgc::xrpc

@@ -8,7 +8,7 @@
 #include <optional>
 #include <string_view>
 
-namespace xgc2::xrpc {
+namespace xgc::xrpc {
 enum class LogSeverity : std::uint8_t { Error, Warn, Info, Debug, Trace };
 enum class LogFormat : std::uint8_t { Json, Text };
 // Stable transport codes. Request identities are record fields, never labels
@@ -136,4 +136,4 @@ private:
   std::atomic<std::uint64_t> emitted_{0}, filtered_{0}, full_{0}, contention_{0},
       invalid_{0}, rate_limited_{0}, sink_dropped_{0};
 };
-} // namespace xgc2::xrpc
+} // namespace xgc::xrpc

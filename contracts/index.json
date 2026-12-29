@@ -5,51 +5,51 @@
     {
       "id": "xrpc.grpc-headers",
       "major": 2,
-      "definition": "cpp/include/xgc2/xrpc/grpc.hpp",
+      "definition": "cpp/include/xgc/xrpc/grpc.hpp",
       "test": "cpp/tests/grpc_test.cpp",
       "artifact": "libxgc-xrpc-grpc-dev"
     },
     {
       "id": "xrpc.grpc-shared",
       "major": 2,
-      "definition": "cpp/include/xgc2/xrpc/grpc.hpp",
+      "definition": "cpp/include/xgc/xrpc/grpc.hpp",
       "test": "cpp/tests/grpc_test.cpp",
-      "artifact": "libxgc-xrpc-grpc2"
+      "artifact": "libxgc-xrpc-grpc3"
     },
     {
       "id": "xrpc.http-headers",
       "major": 2,
-      "definition": "cpp/include/xgc2/xrpc/http.hpp",
+      "definition": "cpp/include/xgc/xrpc/http.hpp",
       "test": "cpp/tests/http_host_test.cpp",
       "artifact": "libxgc-xrpc-dev"
     },
     {
       "id": "xrpc.http-shared",
       "major": 2,
-      "definition": "cpp/include/xgc2/xrpc/http.hpp",
+      "definition": "cpp/include/xgc/xrpc/http.hpp",
       "test": "cpp/tests/http_host_test.cpp",
-      "artifact": "libxgc-xrpc2"
+      "artifact": "libxgc-xrpc3"
     },
     {
       "id": "xrpc.python",
       "major": 1,
-      "definition": "python/xgc2_xrpc/__init__.py",
+      "definition": "python/xgc_xrpc/__init__.py",
       "test": "python/tests/test_http.py",
       "artifact": "python3-xgc-xrpc"
     },
     {
       "id": "xrpc.udp-headers",
       "major": 1,
-      "definition": "cpp/include/xgc2/xrpc/udp.hpp",
+      "definition": "cpp/include/xgc/xrpc/udp.hpp",
       "test": "cpp/tests/udp_server_test.cpp",
       "artifact": "libxgc-xrpc-udp-dev"
     },
     {
       "id": "xrpc.udp-shared",
       "major": 1,
-      "definition": "cpp/include/xgc2/xrpc/udp.hpp",
+      "definition": "cpp/include/xgc/xrpc/udp.hpp",
       "test": "cpp/tests/udp_server_test.cpp",
-      "artifact": "libxgc-xrpc-udp1"
+      "artifact": "libxgc-xrpc-udp2"
     },
     {
       "id": "xrpc.node",

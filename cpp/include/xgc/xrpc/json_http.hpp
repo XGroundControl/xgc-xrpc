@@ -4,7 +4,7 @@
 #include <optional>
 #include <string_view>
 
-namespace xgc2::xrpc {
+namespace xgc::xrpc {
 using Json = nlohmann::json;
 struct JsonLimits {
   std::size_t max_bytes = 65536;
@@ -52,4 +52,4 @@ private:
   JsonLimits request_limits_;
   std::size_t response_bytes_;
 };
-} // namespace xgc2::xrpc
+} // namespace xgc::xrpc

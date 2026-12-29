@@ -22,9 +22,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
-	"github.com/XGC-Team/xgc2-xrpc/go/grpcx"
-	"github.com/XGC-Team/xgc2-xrpc/go/httpx"
+	"github.com/XGroundControl/xgc-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go/grpcx"
+	"github.com/XGroundControl/xgc-xrpc/go/httpx"
 	healthpb "google.golang.org/grpc/health/grpc_health_v1"
 )
 

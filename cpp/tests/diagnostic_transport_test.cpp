@@ -1,11 +1,11 @@
-#include "xgc2/xrpc/http.hpp"
-#include "xgc2/xrpc/diagnostics.hpp"
+#include "xgc/xrpc/http.hpp"
+#include "xgc/xrpc/diagnostics.hpp"
 #include <cassert>
 #include <filesystem>
 #include <iostream>
 #include <thread>
 #include <unistd.h>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 using namespace std::chrono;
 bool capture(void *state, std::string_view record) {
   static_cast<std::string *>(state)->append(record);

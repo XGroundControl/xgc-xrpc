@@ -6,7 +6,7 @@
 #include <string>
 #include <string_view>
 
-namespace xgc2 {
+namespace xgc {
 namespace xrpc {
 // Immutable SSE frame. A snapshot publisher can share one encoding across its
 // subscribers. Construction rejects invalid metadata or an oversized frame.
@@ -39,4 +39,4 @@ struct HttpEventOptions {
   std::chrono::milliseconds write_timeout{10000};
 };
 } // namespace xrpc
-} // namespace xgc2
+} // namespace xgc

@@ -10,7 +10,7 @@ import unittest
 import aiohttp
 from aiohttp import web
 
-from xgc2_xrpc import AppRouter, BoundedWebSocketResponse, Host, Limits, Runtime, iter_body
+from xgc_xrpc import AppRouter, BoundedWebSocketResponse, Host, Limits, Runtime, iter_body
 
 
 class BoundedWebSocketTests(unittest.TestCase):

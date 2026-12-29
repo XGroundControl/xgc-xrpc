@@ -18,17 +18,17 @@ import (
 	"testing"
 	"time"
 
-	xrpc "github.com/XGC-Team/xgc2-xrpc/go"
-	"github.com/XGC-Team/xgc2-xrpc/go/httpx"
-	"github.com/XGC-Team/xgc2-xrpc/go/udpx"
+	xrpc "github.com/XGroundControl/xgc-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go/httpx"
+	"github.com/XGroundControl/xgc-xrpc/go/udpx"
 )
 
-// Go client <-> the C++ xgc2-xrpc-method-interop-server: one MethodRouter served
+// Go client <-> the C++ xgc-xrpc-method-interop-server: one MethodRouter served
 // on an http.v1 Unix socket and on udp.v1 under the same method names, called
-// through one Dispatcher. XGC2_XRPC_METHOD_INTEROP_SERVER names the binary (built
+// through one Dispatcher. XGC_XRPC_METHOD_INTEROP_SERVER names the binary (built
 // from cpp/tests/method_interop_server.cpp); without it the tests skip. The
 // command line and the methods are documented in that source.
-const methodInteropEnv = "XGC2_XRPC_METHOD_INTEROP_SERVER"
+const methodInteropEnv = "XGC_XRPC_METHOD_INTEROP_SERVER"
 
 const interopKeyID = 11
 
@@ -64,7 +64,7 @@ func startMethodInterop(t *testing.T) *methodInterop {
 	t.Helper()
 	binary := os.Getenv(methodInteropEnv)
 	if binary == "" {
-		t.Skipf("%s is not set: build cpp/tests/method_interop_server.cpp (target xgc2-xrpc-method-interop-server) and set it to the binary path", methodInteropEnv)
+		t.Skipf("%s is not set: build cpp/tests/method_interop_server.cpp (target xgc-xrpc-method-interop-server) and set it to the binary path", methodInteropEnv)
 	}
 	directory := privateTempDir(t)
 	socket := filepath.Join(directory, "service.sock")

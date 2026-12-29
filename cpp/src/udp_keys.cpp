@@ -8,7 +8,7 @@
 #include <string>
 #include <string_view>
 
-namespace xgc2::xrpc::udp {
+namespace xgc::xrpc::udp {
 namespace {
 constexpr std::size_t max_key_file_bytes = 1 << 20;
 
@@ -98,4 +98,4 @@ const std::array<std::uint8_t, key_bytes> *KeyRing::find(std::uint32_t key_id) c
   const auto found = keys_.find(key_id);
   return found == keys_.end() ? nullptr : &found->second;
 }
-} // namespace xgc2::xrpc::udp
+} // namespace xgc::xrpc::udp

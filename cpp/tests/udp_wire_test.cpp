@@ -13,8 +13,8 @@
 #include <string>
 #include <utility>
 #include <vector>
-using namespace xgc2::xrpc::udp;
-using namespace xgc2::xrpc::udp::detail;
+using namespace xgc::xrpc::udp;
+using namespace xgc::xrpc::udp::detail;
 
 namespace {
 std::string from_hex(const std::string &hex) {

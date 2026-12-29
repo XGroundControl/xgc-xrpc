@@ -1,4 +1,4 @@
-#include "xgc2/xrpc/http.hpp"
+#include "xgc/xrpc/http.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -9,7 +9,7 @@
 #include <new>
 #include <thread>
 #include <unistd.h>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 using namespace std::chrono;
 namespace {
 std::atomic<std::uint64_t> allocation_requests{0}, allocation_bytes{0};

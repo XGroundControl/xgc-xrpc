@@ -50,9 +50,9 @@ environment variable names the server binary, which CI builds (`.xgc2/scripts/ci
 
 | Interop | Tests |
 | --- | --- |
-| Go `udp.v1` client against the C++ server through the fault proxy (`XGC2_XRPC_UDP_INTEROP_SERVER`): all statuses, pins, loss, duplication and reordering, restarts, asynchronous completion | `go/udpx::TestInterop`, `go/udpx::TestInteropServerRestartChangesInstance`, `ctest::xrpc_cpp_udp_interop` (the same server binary, driven in-process) |
+| Go `udp.v1` client against the C++ server through the fault proxy (`XGC_XRPC_UDP_INTEROP_SERVER`): all statuses, pins, loss, duplication and reordering, restarts, asynchronous completion | `go/udpx::TestInterop`, `go/udpx::TestInteropServerRestartChangesInstance`, `ctest::xrpc_cpp_udp_interop` (the same server binary, driven in-process) |
 | The same `udp.v1` datagram bytes in Go and C++ | `go/udpx::TestGoldenVectors`, `ctest::xrpc_cpp_udp_wire` |
-| One method name over `http.v1` (Unix) and `udp.v1` against one C++ `MethodRouter` (`XGC2_XRPC_METHOD_INTEROP_SERVER`): results, instance, shared counter, every error code, describe facts, shutdown | `go/conformance::TestMethodInteropServesTheSameNamesOverBothProfiles`, `go/conformance::TestMethodInteropErrorsKeepTheirCodes`, `go/conformance::TestMethodInteropDescribeListsTheCapabilityPerEntity`, `go/conformance::TestMethodInteropShutsDownOnSIGTERM`, `ctest::xrpc_cpp_method_interop` |
+| One method name over `http.v1` (Unix) and `udp.v1` against one C++ `MethodRouter` (`XGC_XRPC_METHOD_INTEROP_SERVER`): results, instance, shared counter, every error code, describe facts, shutdown | `go/conformance::TestMethodInteropServesTheSameNamesOverBothProfiles`, `go/conformance::TestMethodInteropErrorsKeepTheirCodes`, `go/conformance::TestMethodInteropDescribeListsTheCapabilityPerEntity`, `go/conformance::TestMethodInteropShutsDownOnSIGTERM`, `ctest::xrpc_cpp_method_interop` |
 
 Python and Rust clients against a Node Unix host, a Node client against a Python Unix host
 and the TypeScript client against the Go handler were checked by hand while the SDKs were

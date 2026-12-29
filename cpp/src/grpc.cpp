@@ -1,5 +1,5 @@
-#include "xgc2/xrpc/grpc.hpp"
-#include "xgc2/xrpc/diagnostics.hpp"
+#include "xgc/xrpc/grpc.hpp"
+#include "xgc/xrpc/diagnostics.hpp"
 #include <grpc/impl/codegen/grpc_types.h>
 #include <grpcpp/server_posix.h>
 #include <grpcpp/resource_quota.h>
@@ -23,9 +23,9 @@
 #include <utility>
 
 #ifndef GPR_SUPPORT_CHANNELS_FROM_FD
-#error "XgcXrpc gRPC Unix host requires the native POSIX accepted-fd API"
+#error "xgc_xrpc gRPC Unix host requires the native POSIX accepted-fd API"
 #endif
-namespace xgc2::xrpc {
+namespace xgc::xrpc {
 namespace {
 bool valid_id(const std::string& id) {
   if (id.empty() || id.size() > 128) return false;
@@ -887,4 +887,4 @@ grpc::Status GrpcClientCall::verify(grpc::Status status) const {
   if (status.ok()) impl_->response_instance = std::move(instance);
   return status;
 }
-} // namespace xgc2::xrpc
+} // namespace xgc::xrpc

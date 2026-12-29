@@ -8,7 +8,7 @@ import { spawn } from "node:child_process";
 import { test } from "node:test";
 import { events } from "../dist/index.js";
 
-const binary = process.env.XGC2_XRPC_EVENTS_INTEROP_SERVER;
+const binary = process.env.XGC_XRPC_EVENTS_INTEROP_SERVER;
 test("C++ event source resets then resumes with the TypeScript client", {skip: !binary, timeout: 10000}, async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "xrpc-ev-"));
   const socket = path.join(dir, "service.sock");

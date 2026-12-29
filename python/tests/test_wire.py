@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from xgc2_xrpc.wire import (
+from xgc_xrpc.wire import (
     WireError, bounded_json_dumps, generate_request_id, parse_timeout_ms,
     single_header, strict_json_loads, timeout_ms_from_seconds,
     validate_request_id, validate_request_metadata, validate_response_metadata,

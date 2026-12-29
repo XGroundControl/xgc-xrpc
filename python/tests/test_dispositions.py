@@ -5,8 +5,8 @@ import unittest
 
 from aiohttp import web
 
-import xgc2_xrpc
-from xgc2_xrpc import (Client, DISPOSITIONS, Fault, Host, Limits, NOT_SENT, OUTCOME_UNKNOWN,
+import xgc_xrpc
+from xgc_xrpc import (Client, DISPOSITIONS, Fault, Host, Limits, NOT_SENT, OUTCOME_UNKNOWN,
                        RESPONSE_RECEIVED, Response, Runtime, TransportError, new_instance_id)
 
 
@@ -113,7 +113,7 @@ class DispositionTests(unittest.TestCase):
         first, second = new_instance_id(), new_instance_id()
         self.assertRegex(first, r"^[0-9a-f]{32}$")
         self.assertNotEqual(first, second)
-        self.assertIs(xgc2_xrpc.new_instance_id, new_instance_id)
+        self.assertIs(xgc_xrpc.new_instance_id, new_instance_id)
         self.assertTrue(re.fullmatch(r"[A-Za-z0-9._:-]{1,128}", first))
 
 

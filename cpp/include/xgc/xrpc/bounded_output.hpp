@@ -4,7 +4,7 @@
 #include <streambuf>
 #include <string>
 #include <utility>
-namespace xgc2 {
+namespace xgc {
 namespace xrpc {
 // JSON libraries can serialize into this ostream without first allocating an
 // unbounded temporary dump. Overflow sets the ostream failure state.
@@ -40,4 +40,4 @@ private:
   std::ostream stream_;
 };
 } // namespace xrpc
-} // namespace xgc2
+} // namespace xgc

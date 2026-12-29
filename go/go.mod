@@ -1,4 +1,4 @@
-module github.com/XGC-Team/xgc2-xrpc/go
+module github.com/XGroundControl/xgc-xrpc/go
 
 go 1.24.0
 

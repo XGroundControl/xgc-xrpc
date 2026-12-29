@@ -25,7 +25,7 @@
 #include <utility>
 #include <vector>
 
-namespace xgc2::xrpc::udp {
+namespace xgc::xrpc::udp {
 namespace detail {
 using SteadyClock = std::chrono::steady_clock;
 using TimePoint = SteadyClock::time_point;
@@ -533,4 +533,4 @@ bool Server::shutdown(std::chrono::milliseconds drain_budget) { return core_->sh
 std::uint16_t Server::port() const noexcept { return core_->port(); }
 const InstanceId &Server::instance() const noexcept { return core_->instance(); }
 ServerStats Server::stats() const noexcept { return core_->stats(); }
-} // namespace xgc2::xrpc::udp
+} // namespace xgc::xrpc::udp

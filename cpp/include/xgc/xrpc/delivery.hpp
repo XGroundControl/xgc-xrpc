@@ -1,6 +1,6 @@
 #pragma once
 
-namespace xgc2::xrpc {
+namespace xgc::xrpc {
 // What a client can know about the effect of a finished call. The same three
 // values exist in every language of the SDK.
 enum class Delivery {
@@ -18,4 +18,4 @@ constexpr const char *delivery_name(Delivery delivery) noexcept {
          : delivery == Delivery::OutcomeUnknown ? "outcome_unknown"
                                                 : "response_received";
 }
-} // namespace xgc2::xrpc
+} // namespace xgc::xrpc

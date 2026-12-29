@@ -20,12 +20,12 @@ full method on `grpc.v1`). Every client reports one of three dispositions (`not_
 
 | Directory | Package | What it provides |
 | --- | --- | --- |
-| [`go/`](go/README.md) | module `github.com/XGC-Team/xgc2-xrpc/go` (Go 1.24) | `http.v1`, `grpc.v1` (hosts, clients, sessions), `udp.v1` client and server and its fault proxy, event streams, method addressing, bootstrap input |
-| [`cpp/`](cpp/README.md) | CMake project `XgcXrpc`, C++17 | one shared library per component: `unix`, `diagnostics`, `bootstrap`, `http`, `json_http`, `grpc`, `udp`; the header-only method router. `udp` builds on Ubuntu 18.04 |
-| [`rust/`](rust/README.md) | crate `xgc2-xrpc` (Rust 1.85) | `http.v1` host and client over Unix sockets, endpoint ownership, a C ABI |
-| [`python/`](python/README.md) | wheel `xgc2-xrpc` (Python 3.8) | `http.v1` host and client over Unix sockets, native aiohttp edges, HTTPS client |
-| [`node/`](node/README.md) | npm `@xgc2/xrpc` (Node 20, CommonJS) | `http.v1` hosts (TCP, TLS, private Unix socket) and client |
-| [`ts/`](ts/README.md) | npm `@xgc2/xrpc-client` (ESM) | `http.v1` calls and resumable event streams for browsers and Node, no dependencies |
+| [`go/`](go/README.md) | module `github.com/XGroundControl/xgc-xrpc/go` (Go 1.24) | `http.v1`, `grpc.v1` (hosts, clients, sessions), `udp.v1` client and server and its fault proxy, event streams, method addressing, bootstrap input |
+| [`cpp/`](cpp/README.md) | CMake project `xgc_xrpc`, C++17 | one shared library per component: `unix`, `diagnostics`, `bootstrap`, `http`, `json_http`, `grpc`, `udp`; the header-only method router. `udp` builds on Ubuntu 18.04 |
+| [`rust/`](rust/README.md) | crate `xgc-xrpc` (Rust 1.85) | `http.v1` host and client over Unix sockets, endpoint ownership, a C ABI |
+| [`python/`](python/README.md) | wheel `xgc-xrpc` (Python 3.8) | `http.v1` host and client over Unix sockets, native aiohttp edges, HTTPS client |
+| [`node/`](node/README.md) | npm `@xgc/xrpc` (Node 20, CommonJS) | `http.v1` hosts (TCP, TLS, private Unix socket) and client |
+| [`ts/`](ts/README.md) | npm `@xgc/xrpc-client` (ESM) | `http.v1` calls and resumable event streams for browsers and Node, no dependencies |
 
 Language support and its test coverage are listed in the
 [capability matrix](docs/capability-matrix.md); `python3 tools/check-matrix.py` checks it against
@@ -45,9 +45,9 @@ Limits are plain options with documented defaults; nothing reads the environment
 (cd go && go vet ./... && go test ./... && CGO_ENABLED=1 go test -race ./...)
 
 # C++ (CMake 3.10 or newer; add ";grpc" to the components where gRPC 1.16 or newer is installed)
-(mkdir -p build && cd build && cmake .. -DXGC2_XRPC_COMPONENTS="unix;diagnostics;bootstrap;http;json_http;udp" \
+(mkdir -p build && cd build && cmake .. -DXGC_XRPC_COMPONENTS="unix;diagnostics;bootstrap;http;json_http;udp" \
   && cmake --build . -- -j2 && ctest --output-on-failure)
-(mkdir -p build-udp && cd build-udp && cmake .. -DXGC2_XRPC_COMPONENTS=udp)    # the udp.v1 library alone (g++ 7.5 is enough)
+(mkdir -p build-udp && cd build-udp && cmake .. -DXGC_XRPC_COMPONENTS=udp)    # the udp.v1 library alone (g++ 7.5 is enough)
 
 # Rust, Python, Node, TypeScript
 (cd rust && cargo test --locked)
@@ -66,7 +66,7 @@ builds the servers and runs them.
 
 The SDKs share one upstream version. Debian packages include a packaging
 revision and an Ubuntu suffix. See the [Go SDK](go/README.md) for source pins.
-Ubuntu 18.04 (bionic) gets the `udp.v1` C++ library only (`libxgc-xrpc-udp1`,
+Ubuntu 18.04 (bionic) gets the `udp.v1` C++ library only (`libxgc-xrpc-udp2`,
 `libxgc-xrpc-udp-dev`); Ubuntu 20.04, 22.04 and 24.04 (focal, jammy, noble) get every C++
 component, the Node and TypeScript libraries as Debian packages and the language artifacts.
 [`packaging/install-abi.md`](packaging/install-abi.md) describes the packages, the SONAME policy

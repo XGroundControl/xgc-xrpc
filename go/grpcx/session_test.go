@@ -21,8 +21,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
-	unixlease "github.com/XGC-Team/xgc2-xrpc/go/unix"
+	"github.com/XGroundControl/xgc-xrpc/go"
+	unixlease "github.com/XGroundControl/xgc-xrpc/go/unix"
 	"google.golang.org/grpc"
 	channelzpb "google.golang.org/grpc/channelz/grpc_channelz_v1"
 	channelzservice "google.golang.org/grpc/channelz/service"

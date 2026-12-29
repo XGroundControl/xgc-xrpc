@@ -1,10 +1,10 @@
 #pragma once
-// Serves a MethodRouter on a udp.v1 server. Header only; link XgcXrpc::udp.
+// Serves a MethodRouter on a udp.v1 server. Header only; link xgc_xrpc::udp.
 #include "method.hpp"
 #include "udp.hpp"
 #include <mutex>
 
-namespace xgc2::xrpc {
+namespace xgc::xrpc {
 namespace method_detail {
 class UdpSink final : public MethodReply::Sink {
 public:
@@ -47,4 +47,4 @@ inline void add_methods(udp::Server &server, const MethodRouter &router) {
     });
   }
 }
-} // namespace xgc2::xrpc
+} // namespace xgc::xrpc

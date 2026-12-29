@@ -1,8 +1,8 @@
 """Turn a pinned, natively npm-installed SDK into a library-only Debian package.
 
 Two npm packages ship this way, both as architecture-independent packages: the
-CommonJS SDK `@xgc2/xrpc` (with a private, pinned `ws`) and the ESM client
-`@xgc2/xrpc-client` (no dependencies). A NodeSdk describes one of them.
+CommonJS SDK `@xgc/xrpc` (with a private, pinned `ws`) and the ESM client
+`@xgc/xrpc-client` (no dependencies). A NodeSdk describes one of them.
 """
 import base64
 import hashlib
@@ -27,19 +27,19 @@ class NodeSdk:
         self.deb = deb                      # Debian package name
         self.npm_name = npm_name            # npm package name
         self.source = source                # directory of the sources
-        self.install_path = Path("usr/lib/xgc2/node_modules") / npm_name
-        self.identity_path = Path("usr/share/xgc2/xrpc") / language / "install-identity.json"
+        self.install_path = Path("usr/lib/xgc/node_modules") / npm_name
+        self.identity_path = Path("usr/share/xgc/xrpc") / language / "install-identity.json"
         self.description = description
         self.required = set(required)       # files the installed tree must contain
         self.dependencies = dict(dependencies)  # exact runtime dependencies of package.json
 
 
 NODE = NodeSdk(
-    "node", "node-xgc-xrpc", "@xgc2/xrpc", "node", "Pinned npm SDK and private ws; consumer provides a controlled Node >=20 runtime.",
+    "node", "node-xgc-xrpc", "@xgc/xrpc", "node", "Pinned npm SDK and private ws; consumer provides a controlled Node >=20 runtime.",
     ["index.cjs", "index.d.cts", "client.cjs", "bootstrap.cjs", "diagnostics.cjs", "diagnostic-worker.cjs", "unix.cjs", "package.json"],
     {"ws": WS_VERSION})
 TS = NodeSdk(
-    "ts", "node-xgc-xrpc-client", "@xgc2/xrpc-client", "ts", "ESM http.v1 client for browsers and Node; consumer provides a controlled Node >=20 runtime.",
+    "ts", "node-xgc-xrpc-client", "@xgc/xrpc-client", "ts", "ESM http.v1 client for browsers and Node; consumer provides a controlled Node >=20 runtime.",
     ["dist/index.js", "dist/index.d.ts", "dist/call.js", "dist/events.js", "dist/sse.js", "dist/errors.js", "dist/wire.js", "package.json"], {})
 SDKS = {sdk.language: sdk for sdk in (NODE, TS)}
 
@@ -252,7 +252,7 @@ def build_node_deb(sdk, tarball, lock_file, work, out, version, sdk_version, epo
     (control / "control").write_text("Package: " + sdk.deb + "\nVersion: " + version +
         "\nArchitecture: all\nMulti-Arch: foreign\nSection: javascript\nPriority: optional\n"
         "Maintainer: XGroundControl Maintainers <apt@xgroundcontrol.com>\nDepends: ca-certificates\n"
-        "Description: XGC2 XRPC " + sdk.npm_name + " installed Node library\n " + sdk.description + "\n")
+        "Description: XRPC " + sdk.npm_name + " installed Node library\n " + sdk.description + "\n")
     verify_installed(sdk, stage, digest(tarball))
     for path in [stage] + sorted(stage.rglob("*")):
         os.chmod(path, 0o755 if path.is_dir() else 0o644)

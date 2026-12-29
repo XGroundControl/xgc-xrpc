@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go"
 )
 
 func ref(profile, kind, address string) xrpc.ServiceRef {
@@ -19,7 +19,7 @@ func TestServiceRefProfileAndEndpointPairs(t *testing.T) {
 		"http https":           ref(xrpc.HTTP, "https", "https://core.example:8443"),
 		"grpc unix":            ref(xrpc.GRPC, "unix", "/run/xgc2/adapter.sock"),
 		"grpc tls":             ref(xrpc.GRPC, "tls", "core.example:9092"),
-		"udp ipv4":             ref(xrpc.UDP, "udp", "192.168.1.20:19520"),
+		"udp ipv4":             ref(xrpc.UDP, "udp", "192.0.2.20:19520"),
 		"udp ipv6":             ref(xrpc.UDP, "udp", "[fe80::1%eth0]:19520"),
 		"udp ipv6 loopback":    ref(xrpc.UDP, "udp", "[::1]:9"),
 		"udp host name":        ref(xrpc.UDP, "udp", "scout-01.local:19520"),
@@ -41,7 +41,7 @@ func TestServiceRefProfileAndEndpointPairs(t *testing.T) {
 		"udp unix":          ref(xrpc.UDP, "unix", "/run/a.sock"),
 		"udp tls":           ref(xrpc.UDP, "tls", "10.0.0.1:1"),
 		"unknown profile":   ref("udp.v9", "udp", "10.0.0.1:1"),
-		"udp no port":       ref(xrpc.UDP, "udp", "192.168.1.20"),
+		"udp no port":       ref(xrpc.UDP, "udp", "192.0.2.20"),
 		"udp no host":       ref(xrpc.UDP, "udp", ":19520"),
 		"udp port zero":     ref(xrpc.UDP, "udp", "10.0.0.1:0"),
 		"udp port too high": ref(xrpc.UDP, "udp", "10.0.0.1:65536"),
@@ -76,7 +76,7 @@ func TestServiceRefProfileAndEndpointPairs(t *testing.T) {
 }
 
 func TestServiceRefKeyIdentityJSON(t *testing.T) {
-	udp := ref(xrpc.UDP, "udp", "192.168.1.20:19520")
+	udp := ref(xrpc.UDP, "udp", "192.0.2.20:19520")
 	udp.KeyID = 42
 	encoded, err := json.Marshal(udp)
 	if err != nil || !strings.Contains(string(encoded), `"key_id":42`) || !strings.Contains(string(encoded), `"profile":"udp.v1"`) {

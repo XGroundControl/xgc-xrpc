@@ -34,7 +34,7 @@
 #include <string_view>
 #include <vector>
 
-namespace xgc2::xrpc::udp {
+namespace xgc::xrpc::udp {
 inline constexpr std::size_t max_datagram_bytes = 1200;
 inline constexpr std::size_t key_bytes = 32;
 inline constexpr std::size_t max_method_bytes = 128;
@@ -47,7 +47,7 @@ std::string to_hex(const InstanceId &id);
 std::optional<InstanceId> instance_from_hex(std::string_view hex);
 
 // What a client can know about the effect of a finished call; the same three
-// values as xgc2::xrpc::Delivery of the other components, kept here so that
+// values as xgc::xrpc::Delivery of the other components, kept here so that
 // this header stands alone.
 enum class Delivery {
   NotSent,         // no datagram left this host; retrying is safe
@@ -275,4 +275,4 @@ private:
   KeyRing keys_;
   ClientOptions options_;
 };
-} // namespace xgc2::xrpc::udp
+} // namespace xgc::xrpc::udp

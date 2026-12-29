@@ -94,7 +94,7 @@ def main():
     base = [c for p in packages for c in p["components"]]
     generations = ABI["cpp"]["soname"]
     for component in base:
-        if not re.search(r"libxgc2_xrpc_" + component + r"\.so\." + str(generations[component]) + r"\s+=>\s+/(?:usr/)?lib/", positive_result):
+        if not re.search(r"libxgc_xrpc_" + component + r"\.so\." + str(generations[component]) + r"\s+=>\s+/(?:usr/)?lib/", positive_result):
             raise ValueError("runtime consumers did not load installed " + component)
     negative_result = run(command + [negative], capture=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)

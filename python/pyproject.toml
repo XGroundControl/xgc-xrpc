@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "xgc2-xrpc"
+name = "xgc-xrpc"
 version = "0.2.1"
 description = "Bounded XGC HTTP RPC hosts and clients"
 requires-python = ">=3.8"
@@ -12,4 +12,4 @@ license = {text = "Apache-2.0"}
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["xgc2_xrpc*"]
+include = ["xgc_xrpc*"]

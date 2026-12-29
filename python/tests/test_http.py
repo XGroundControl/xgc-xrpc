@@ -12,7 +12,7 @@ import unittest
 
 from aiohttp import web
 
-from xgc2_xrpc import Client, Fault, Host, Limits, Response, Runtime, TransportError, UnixLease, multipart
+from xgc_xrpc import Client, Fault, Host, Limits, Response, Runtime, TransportError, UnixLease, multipart
 
 class HostTests(unittest.TestCase):
     def setUp(self):
@@ -43,7 +43,7 @@ class HostTests(unittest.TestCase):
             self.assertLessEqual(len(host._server.admitted),2)
 
     def test_maintained_authorization_is_snapshotted_per_handle_not_pool(self):
-        from xgc2_xrpc import AppRouter, Endpoint, ServiceRef
+        from xgc_xrpc import AppRouter, Endpoint, ServiceRef
         app=AppRouter()
         async def echo(request):
             return web.json_response({"authorization":request.headers.get("Authorization")},headers={

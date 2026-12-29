@@ -1,7 +1,7 @@
-// xgc2-xrpc-method-interop-server: one MethodRouter served on http.v1 (a Unix
+// xgc-xrpc-method-interop-server: one MethodRouter served on http.v1 (a Unix
 // socket) and on udp.v1, for cross-language tests of method addressing.
 //
-//   xgc2-xrpc-method-interop-server --unix <socket path> --bind <address> --port <port|0>
+//   xgc-xrpc-method-interop-server --unix <socket path> --bind <address> --port <port|0>
 //                                   --key-file <path> --key-id <id>
 //
 // The socket must lie in a private directory (mode 0700) that exists. The udp.v1
@@ -22,8 +22,8 @@
 //   xgc2.fixture/Describe  returns the readiness envelope, which lists the capability
 //                          xgc2.fixture for the entities fixture-1 and fixture-2
 // http.v1 also answers GET /v1/describe with that envelope.
-#include "xgc2/xrpc/method_http.hpp"
-#include "xgc2/xrpc/method_udp.hpp"
+#include "xgc/xrpc/method_http.hpp"
+#include "xgc/xrpc/method_udp.hpp"
 #include <atomic>
 #include <condition_variable>
 #include <csignal>
@@ -33,7 +33,7 @@
 #include <optional>
 #include <thread>
 #include <vector>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 
 namespace {
 // {"<name>": <unsigned integer>} and nothing else, whitespace allowed.
@@ -60,7 +60,7 @@ std::optional<std::uint32_t> integer_field(std::string_view body, std::string_vi
 }
 
 [[noreturn]] void usage(const std::string &problem) {
-  std::cerr << problem << "\nusage: xgc2-xrpc-method-interop-server --unix <socket path> --bind <address> "
+  std::cerr << problem << "\nusage: xgc-xrpc-method-interop-server --unix <socket path> --bind <address> "
                           "--port <port> --key-file <path> --key-id <id>\n";
   std::exit(2);
 }
@@ -178,7 +178,7 @@ int main(int argc, char **argv) {
     for (auto &sleeper : sleepers) sleeper.join();
     return 0;
   } catch (const std::exception &error) {
-    std::cerr << "xgc2-xrpc-method-interop-server: " << error.what() << '\n';
+    std::cerr << "xgc-xrpc-method-interop-server: " << error.what() << '\n';
     return 1;
   }
 }

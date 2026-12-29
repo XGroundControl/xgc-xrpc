@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
-	"github.com/XGC-Team/xgc2-xrpc/go/udpx"
-	"github.com/XGC-Team/xgc2-xrpc/go/udpx/udptest"
+	"github.com/XGroundControl/xgc-xrpc/go"
+	"github.com/XGroundControl/xgc-xrpc/go/udpx"
+	"github.com/XGroundControl/xgc-xrpc/go/udpx/udptest"
 )
 
 // countingServer counts executions of test.v1/Count and replies with the count

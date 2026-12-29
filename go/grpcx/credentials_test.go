@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/XGC-Team/xgc2-xrpc/go"
-	unixlease "github.com/XGC-Team/xgc2-xrpc/go/unix"
+	"github.com/XGroundControl/xgc-xrpc/go"
+	unixlease "github.com/XGroundControl/xgc-xrpc/go/unix"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/credentials/insecure"

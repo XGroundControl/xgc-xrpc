@@ -6,7 +6,7 @@ speak it. The domain owns the journal, the cursor and the meaning of the events;
 the framing, the heartbeat, the resume handshake and the reconnect behavior.
 
 Implementations: Go `httpx.ServeEvents` (server) and `httpx.SubscribeEvents` (client);
-TypeScript `events()` of `@xgc2/xrpc-client` (client, browsers and Node 20); C++
+TypeScript `events()` of `@xgc/xrpc-client` (client, browsers and Node 20); C++
 `HttpReply::serve_events` on a Unix `HttpServer` configured with explicit read-only
 resources (server, native VRPN diagnostics).
 

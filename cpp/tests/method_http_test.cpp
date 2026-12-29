@@ -1,13 +1,13 @@
 // A MethodRouter served on a real http.v1 host over a Unix socket and called by
 // the HTTP client: POST /v1/call/<service>/<Method>.
-#include "xgc2/xrpc/method_http.hpp"
+#include "xgc/xrpc/method_http.hpp"
 #include <atomic>
 #include <cassert>
 #include <filesystem>
 #include <iostream>
 #include <mutex>
 #include <thread>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 using namespace std::chrono;
 
 namespace {

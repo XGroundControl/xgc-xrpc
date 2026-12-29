@@ -1,6 +1,6 @@
 # C++ diagnostics
 
-`xgc2/xrpc/diagnostics.hpp` provides one bounded diagnostic owner shared by
+`xgc/xrpc/diagnostics.hpp` provides one bounded diagnostic owner shared by
 transports in a process. The process composition root constructs `Diagnostics`
 from a `DiagnosticsOptions` value: `level` is the severity threshold (default
 `Info`), `format` selects JSON or text output (default JSON), `capacity` and

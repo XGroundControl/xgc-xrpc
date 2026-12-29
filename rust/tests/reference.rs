@@ -1,6 +1,6 @@
 use serde_json::json;
 use std::{os::unix::fs::PermissionsExt, time::Duration};
-use xgc2_xrpc::{
+use xgc_xrpc::{
     handler, BlockingClient, Client, Disposition, Endpoint, Host, Limits, Method, Runtime,
     RuntimeOptions, ServiceRef,
 };

@@ -1,4 +1,4 @@
-# @xgc2/xrpc-client
+# @xgc/xrpc-client
 
 XRPC `http.v1` client for browsers and Node 20 or newer: JSON unary calls and
 resumable event streams over `fetch`. ESM, TypeScript declarations, no runtime
@@ -13,7 +13,7 @@ npm run build     # dist/ only; dist/ is not committed
 ## Unary calls
 
 ```ts
-import { call } from "@xgc2/xrpc-client";
+import { call } from "@xgc/xrpc-client";
 
 const result = await call(
   { url: "https://core.example/v1/sessions", instanceId: "boot:7f3a" }, // or a plain URL string
@@ -67,7 +67,7 @@ a private CA or client certificates in Node, pass a `fetch` built on an undici
 ## Event streams
 
 ```ts
-import { events } from "@xgc2/xrpc-client";
+import { events } from "@xgc/xrpc-client";
 
 const abort = new AbortController();
 await events("/v1/sessions/s1/events", {

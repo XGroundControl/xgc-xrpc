@@ -9,7 +9,7 @@ import time
 import unittest
 
 from aiohttp import web
-from xgc2_xrpc import Client, Fault, Host, Limits, RawStreamResponse, Response, Runtime, TransportError
+from xgc_xrpc import Client, Fault, Host, Limits, RawStreamResponse, Response, Runtime, TransportError
 
 
 class NativeConformanceTests(unittest.TestCase):

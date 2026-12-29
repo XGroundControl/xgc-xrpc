@@ -7,7 +7,7 @@
 #include <string>
 #include <string_view>
 
-namespace xgc2::xrpc::udp::detail {
+namespace xgc::xrpc::udp::detail {
 struct Address {
   sockaddr_storage storage{};
   socklen_t size = 0;
@@ -36,4 +36,4 @@ SourceKey source_key(const Address &address);
 struct SourceKeyHash {
   std::size_t operator()(const SourceKey &key) const;
 };
-} // namespace xgc2::xrpc::udp::detail
+} // namespace xgc::xrpc::udp::detail

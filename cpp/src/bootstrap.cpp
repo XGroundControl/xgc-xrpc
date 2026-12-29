@@ -1,4 +1,4 @@
-#include <xgc2/xrpc/bootstrap.hpp>
+#include <xgc/xrpc/bootstrap.hpp>
 
 #include <algorithm>
 #include <array>
@@ -19,7 +19,7 @@
 #include <openssl/sha.h>
 #include <openssl/x509.h>
 
-namespace xgc2::xrpc {
+namespace xgc::xrpc {
 namespace {
 constexpr std::size_t document_limit = 16 * 1024;
 [[noreturn]] void fail(BootstrapErrorCode code = BootstrapErrorCode::InvalidInput) {
@@ -769,4 +769,4 @@ bool BootstrapInput::authorize(const std::vector<std::string_view> &values,
   return CRYPTO_memcmp(actual.data(), impl_->authorization->digest.data(), actual.size()) == 0 &&
          std::chrono::steady_clock::now() < deadline;
 }
-} // namespace xgc2::xrpc
+} // namespace xgc::xrpc

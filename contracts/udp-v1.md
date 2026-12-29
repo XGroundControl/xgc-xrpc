@@ -8,7 +8,7 @@ instance fence, deadlines, the error vocabulary, request identity, dispositions)
 what a datagram carrier needs: authentication of every datagram, deduplication of
 retransmissions, and a rate limit.
 
-Implementations: the C++ library `libxgc2_xrpc_udp` (`xgc2/xrpc/udp.hpp`, C++17,
+Implementations: the C++ library `libxgc_xrpc_udp` (`xgc/xrpc/udp.hpp`, C++17,
 standard library, POSIX sockets and OpenSSL libcrypto only; GNU 7.5 on Ubuntu 18.04 up)
 and the Go package `udpx` (client, server, `udptest` fault proxy). A service reference
 is `{profile: "udp.v1", endpoint: {kind: "udp", address: "host:port"}, key_id}`.
@@ -180,6 +180,6 @@ message escaped, bytes that are not UTF-8 replaced by U+FFFD and `details` an ob
 The wire format has golden vectors in both languages, the server rules have tests for every
 rule above in both, and the cross-language behavior (loss, duplication and reordering through
 the fault proxy, pins, restarts) runs against the C++ server binary
-`xgc2-xrpc-udp-interop-server`, whose command line and methods are documented in
+`xgc-xrpc-udp-interop-server`, whose command line and methods are documented in
 `cpp/tests/udp_interop_server.cpp`. [fault-conformance.md](fault-conformance.md) lists the
 tests by name; the [capability matrix](../docs/capability-matrix.md) ties them to the cells.

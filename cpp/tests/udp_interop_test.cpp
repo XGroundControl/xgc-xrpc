@@ -1,8 +1,8 @@
-// Drives the xgc2-xrpc-udp-interop-server binary (the peer of the cross-language
+// Drives the xgc-xrpc-udp-interop-server binary (the peer of the cross-language
 // tests) through the C++ client, as a separate process: its command line, its
 // READY line, each test method and its shutdown on SIGTERM.
 //
-// Usage: udp_interop_test <path of xgc2-xrpc-udp-interop-server>
+// Usage: udp_interop_test <path of xgc-xrpc-udp-interop-server>
 #include "../src/udp_net.hpp"
 #include "../src/udp_wire.hpp"
 #include <poll.h>
@@ -19,7 +19,7 @@
 #include <string>
 #include <thread>
 #include <vector>
-using namespace xgc2::xrpc::udp;
+using namespace xgc::xrpc::udp;
 using namespace std::chrono;
 
 namespace {
@@ -216,6 +216,6 @@ int main(int argc, char **argv) {
 
   assert(server.terminate(SIGTERM, seconds(5)) == 0);
   ::unlink(key_file.c_str());
-  std::cout << "xgc2-xrpc-udp-interop-server: command line, READY line, Echo, Count, Sleep, Fail, Big, "
+  std::cout << "xgc-xrpc-udp-interop-server: command line, READY line, Echo, Count, Sleep, Fail, Big, "
                "key selection and SIGTERM passed\n";
 }

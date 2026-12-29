@@ -11,34 +11,34 @@ revisions. `packaging/runtime-abi.json` owns the per-distribution package set (l
 C++ components), the glibc ceiling and the SOVERSION generation of each library. Language
 versions, dependencies and public APIs remain in their language manifests. One product
 version (0.2.1) is the version of the CMake project, the Python wheel, the Rust crate, both
-npm packages and every Debian package (`0.2.1-8~<dist>`). The Go module lives in `go/`;
+npm packages and every Debian package (`0.2.1-9~<dist>`). The Go module lives in `go/`;
 consumers pin a published source revision through the native Go module version.
 
 ## Distributions
 
 | Distribution | What it ships |
 | --- | --- |
-| bionic (Ubuntu 18.04, amd64 and arm64) | the `udp` C++ component only: `libxgc-xrpc-udp1`, `libxgc-xrpc-udp-dev`. Its Boost is 1.65, below what the Beast components need, and no robot consumer uses them. Built with the stock g++ 7.5, CMake 3.10 and Python 3.6 of the image |
+| bionic (Ubuntu 18.04, amd64 and arm64) | the `udp` C++ component only: `libxgc-xrpc-udp2`, `libxgc-xrpc-udp-dev`. Its Boost is 1.65, below what the Beast components need, and no robot consumer uses them. Built with the stock g++ 7.5, CMake 3.10 and Python 3.6 of the image |
 | focal, jammy, noble (amd64 and arm64) | every C++ component, the Python wheel, the Go source archive, the Rust crate and both npm packages with their Debian packages |
 
 ## Artifacts
 
 | Artifact | Installation interface |
 | --- | --- |
-| `libxgc-xrpc-udp1` | the `udp.v1` shared library (`libxgc2_xrpc_udp.so.1`); its dependencies are derived by `dpkg-shlibdeps` (libssl, libstdc++, libc) |
-| `libxgc-xrpc-udp-dev` | the root development package: the `udp` headers and the header-only method router (`method.hpp`, `method_udp.hpp`), the unversioned linker symlink, the CMake package files (`XgcXrpcConfig.cmake`, `XgcXrpcConfigVersion.cmake`) and the `udp` export. Exact-version runtime dependency |
-| `libxgc-xrpc2` | the `unix`, `diagnostics`, `bootstrap`, `http` and `json_http` shared libraries, SONAME 2; generated Debian shlibs dependencies |
-| `libxgc-xrpc-dev` | their headers (including `http_events.hpp` from revision 6 and `method_http.hpp`), linker symlinks and relocatable CMake exports; exact-version dependencies on `libxgc-xrpc2` and `libxgc-xrpc-udp-dev`, and on `nlohmann-json3-dev (>= 3.7)` |
-| `libxgc-xrpc-grpc2` | the optional gRPC shared library, SONAME 2; generated Debian runtime dependencies |
-| `libxgc-xrpc-grpc-dev` | the gRPC header and CMake component; exact-version dependency on `libxgc-xrpc-dev` and `libxgc-xrpc-grpc2`, and the native gRPC and protobuf development packages |
+| `libxgc-xrpc-udp2` | the `udp.v1` shared library (`libxgc_xrpc_udp.so.2`); its dependencies are derived by `dpkg-shlibdeps` (libssl, libstdc++, libc) |
+| `libxgc-xrpc-udp-dev` | the root development package: the `udp` headers and the header-only method router (`method.hpp`, `method_udp.hpp`), the unversioned linker symlink, the CMake package files (`xgc_xrpcConfig.cmake`, `xgc_xrpcConfigVersion.cmake`) and the `udp` export. Exact-version runtime dependency |
+| `libxgc-xrpc3` | the `unix`, `diagnostics`, `bootstrap`, `http` and `json_http` shared libraries, SONAME 3; generated Debian shlibs dependencies |
+| `libxgc-xrpc-dev` | their headers (including `http_events.hpp` from revision 6 and `method_http.hpp`), linker symlinks and relocatable CMake exports; exact-version dependencies on `libxgc-xrpc3` and `libxgc-xrpc-udp-dev`, and on `nlohmann-json3-dev (>= 3.7)` |
+| `libxgc-xrpc-grpc3` | the optional gRPC shared library, SONAME 3; generated Debian runtime dependencies |
+| `libxgc-xrpc-grpc-dev` | the gRPC header and CMake component; exact-version dependency on `libxgc-xrpc-dev` and `libxgc-xrpc-grpc3`, and the native gRPC and protobuf development packages |
 | Python wheel | an explicitly selected Python >=3.8 virtual environment; offline native dependency wheels, no extras |
-| `python3-xgc-xrpc` | the same Python wheel and its offline wheelhouse dependency closure in `/usr/lib/xgc2/xrpc/python`; its private environment uses the suite's system Python, with no interpreter download or install-time pip |
-| Go source archive | standalone module `github.com/XGC-Team/xgc2-xrpc/go` with the `httpx`, `grpcx`, `udpx` and `unix` packages |
+| `python3-xgc-xrpc` | the same Python wheel and its offline wheelhouse dependency closure in `/usr/lib/xgc/xrpc/python`; its private environment uses the suite's system Python, with no interpreter download or install-time pip |
+| Go source archive | standalone module `github.com/XGroundControl/xgc-xrpc/go` with the `httpx`, `grpcx`, `udpx` and `unix` packages |
 | Rust crate | standalone Cargo package with the `http.v1` host and client and the C ABI |
-| Node npm tarball | `@xgc2/xrpc` with the declared `ws` dependency |
-| `node-xgc-xrpc` | Architecture `all` library from that installed npm artifact: `/usr/lib/xgc2/node_modules/@xgc2/xrpc` with private pinned `ws` |
-| TypeScript npm tarball | `@xgc2/xrpc-client`: the compiled ESM client for browsers and Node, no dependencies. The tarball is built from `ts/` with the locked compiler (`npm ci`, `npm run build`, `npm pack`, no lifecycle script) |
-| `node-xgc-xrpc-client` | Architecture `all` library from that installed npm artifact: `/usr/lib/xgc2/node_modules/@xgc2/xrpc-client` |
+| Node npm tarball | `@xgc/xrpc` with the declared `ws` dependency |
+| `node-xgc-xrpc` | Architecture `all` library from that installed npm artifact: `/usr/lib/xgc/node_modules/@xgc/xrpc` with private pinned `ws` |
+| TypeScript npm tarball | `@xgc/xrpc-client`: the compiled ESM client for browsers and Node, no dependencies. The tarball is built from `ts/` with the locked compiler (`npm ci`, `npm run build`, `npm pack`, no lifecycle script) |
+| `node-xgc-xrpc-client` | Architecture `all` library from that installed npm artifact: `/usr/lib/xgc/node_modules/@xgc/xrpc-client` |
 
 The CMake build installs every file under its component name (`unix`, `diagnostics`,
 `bootstrap`, `http`, `json_http`, `grpc`, `udp`; the package files under `config`) and the
@@ -48,12 +48,12 @@ the build. Development files and versioned runtime ELF files have disjoint owner
 
 ### SONAME policy
 
-`SOVERSION` is the ABI generation of one library, not the product version: it changes when a
-release breaks that library's C++ ABI, and the runtime package name carries it. Release 0.2.0
-broke the ABI of every library that 0.1.0 shipped (removed and changed interfaces, no policy
-library), so those libraries are generation 2 (`libxgc-xrpc2`, `libxgc-xrpc-grpc2`); the
-`udp` library is new in 0.2.0 and is generation 1 (`libxgc-xrpc-udp1`). Packages built
-against 0.1.0 depend on `libxgc-xrpc1`, which stays installable beside the new ones.
+The C++ SDK exports `xgc::xrpc` and the CMake package `xgc_xrpc`.
+Rebuild native consumers against the new headers and imported targets.
+UDP uses ABI generation 2. Unix, diagnostics, bootstrap, HTTP, JSON HTTP
+and gRPC use generation 3. Each runtime ships its own SONAME so installed
+binaries can finish using their previously installed runtime during upgrades.
+Wire formats and method identifiers are unchanged.
 
 ## What the checks establish
 
@@ -86,13 +86,13 @@ must also exercise the private environment with ROS and prove that the system Py
 resolution is unchanged.
 
 The two Node Debs contain the npm-installed SDK, not a language source tree. Their identity
-receipts are `/usr/share/xgc2/xrpc/node/install-identity.json` and
-`/usr/share/xgc2/xrpc/ts/install-identity.json`; each binds the npm SHA256, the dependency
+receipts are `/usr/share/xgc/xrpc/node/install-identity.json` and
+`/usr/share/xgc/xrpc/ts/install-identity.json`; each binds the npm SHA256, the dependency
 integrity (for `ws`) and every installed file hash. The consumer supplies a controlled Node >=20
 interpreter (for example Lichtblick's embedded Node). A library package depends on
 `ca-certificates` and contains no interpreter, launcher, lifecycle install script or
-target-side npm download. Ordinary `require("@xgc2/xrpc")` from `/usr/lib/xgc2/lichtblick-web`
-resolves the shared ancestor path, and `import "@xgc2/xrpc-client"` resolves it from any
+target-side npm download. Ordinary `require("@xgc/xrpc")` from `/usr/lib/xgc/host-probe`
+resolves the shared ancestor path, and `import "@xgc/xrpc-client"` resolves it from any
 directory below `/usr/lib/xgc2`. Other layouts must explicitly consume the installed library.
 No source copy, module alias or global search path is an installation contract.
 

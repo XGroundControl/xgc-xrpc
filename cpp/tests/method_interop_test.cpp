@@ -1,12 +1,12 @@
-// Drives the xgc2-xrpc-method-interop-server binary (the peer of the
+// Drives the xgc-xrpc-method-interop-server binary (the peer of the
 // cross-language method tests) as a separate process through the C++ clients:
 // its command line, its READY line, the same methods over http.v1 and udp.v1,
 // the shared instance and its shutdown on SIGTERM.
 //
-// Usage: method_interop_test <path of xgc2-xrpc-method-interop-server>
-#include "xgc2/xrpc/http.hpp"
-#include "xgc2/xrpc/method.hpp"
-#include "xgc2/xrpc/udp.hpp"
+// Usage: method_interop_test <path of xgc-xrpc-method-interop-server>
+#include "xgc/xrpc/http.hpp"
+#include "xgc/xrpc/method.hpp"
+#include "xgc/xrpc/udp.hpp"
 #include <poll.h>
 #include <signal.h>
 #include <sys/stat.h>
@@ -21,7 +21,7 @@
 #include <string>
 #include <thread>
 #include <vector>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 using namespace std::chrono;
 
 namespace {

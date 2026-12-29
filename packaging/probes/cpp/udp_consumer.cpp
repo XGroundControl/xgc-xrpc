@@ -2,13 +2,13 @@
 // library. A server and a client talk over loopback with a programmatic key; the
 // server's methods come from a MethodRouter (method.hpp and method_udp.hpp are
 // installed with this component).
-#include <xgc2/xrpc/method_udp.hpp>
-#include <xgc2/xrpc/udp.hpp>
+#include <xgc/xrpc/method_udp.hpp>
+#include <xgc/xrpc/udp.hpp>
 #include <chrono>
 #include <string>
 
 int main() {
-  using namespace xgc2::xrpc;
+  using namespace xgc::xrpc;
   udp::KeyRing keys;
   keys.add(1, std::string(udp::key_bytes, 'k'));
   udp::ServerOptions options;

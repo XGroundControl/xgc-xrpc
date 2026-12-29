@@ -1,12 +1,12 @@
 // A MethodRouter served on a real udp.v1 server and called by the udp.v1 client
 // over loopback.
-#include "xgc2/xrpc/method_udp.hpp"
+#include "xgc/xrpc/method_udp.hpp"
 #include <atomic>
 #include <cassert>
 #include <iostream>
 #include <thread>
 #include <vector>
-using namespace xgc2::xrpc;
+using namespace xgc::xrpc;
 using namespace std::chrono;
 
 namespace {

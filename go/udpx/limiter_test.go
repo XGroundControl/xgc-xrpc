@@ -9,7 +9,7 @@ import (
 func TestLimiterBurstAndRefill(t *testing.T) {
 	now := time.Unix(1000, 0)
 	l := newLimiter(50, 100)
-	source := netip.MustParseAddr("192.168.1.20")
+	source := netip.MustParseAddr("192.0.2.20")
 	granted := 0
 	for i := 0; i < 150; i++ {
 		if l.allow(source, now) {

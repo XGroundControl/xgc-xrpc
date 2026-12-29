@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.10)
+project(XgcXrpc VERSION 0.2.1 LANGUAGES CXX)
+include(GNUInstallDirs)
+include(CTest)
+add_subdirectory(cpp)
